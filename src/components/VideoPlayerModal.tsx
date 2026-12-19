@@ -28,6 +28,7 @@ interface VideoPlayerModalProps {
   userId?: string;
   sessionId?: string;
   videoTitle?: string;
+  directVideoUrl?: string;
   onClose: () => void;
   onOpenLogin?: () => void;
   onOpenPdf?: (url: string, title: string) => void;
@@ -150,6 +151,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
   userId,
   sessionId,
   videoTitle,
+  directVideoUrl,
   onClose,
   onOpenLogin,
   onOpenPdf,
@@ -344,6 +346,37 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
       }
       setErrorState(null);
       setRequiresAuth(false);
+
+      // Direct playback mode for Firestore lectures (no server lookup, no Firebase Storage)
+      const cleanedDirectUrl = String(directVideoUrl || '').trim();
+      if (cleanedDirectUrl) {
+        const ytId = extractYoutubeIdClient(cleanedDirectUrl);
+        const directType: DetectedVideoType = ytId
+          ? 'youtube'
+          : /\.m3u8(\?|#|$)/i.test(cleanedDirectUrl) || cleanedDirectUrl.toLowerCase().includes('mpegurl')
+          ? 'hls'
+          : /\.(mp4|m4v|webm|mov)(\?|#|$)/i.test(cleanedDirectUrl)
+          ? 'mp4'
+          : 'unknown';
+
+        const syntheticData: VideoDetails = {
+          success: true,
+          video_id: videoId,
+          course_id: String(courseId),
+          title: videoTitle || 'Lecture Video',
+          video_type: directType,
+          decoded_video_link: ytId || cleanedDirectUrl,
+          file_link: cleanedDirectUrl
+        };
+        setVideoData(syntheticData);
+        setDetectedType(directType);
+        setSelectedQualityUrl(ytId || cleanedDirectUrl);
+        setSelectedQualityLabel('Auto');
+        setStreamReloadKey((k) => k + 1);
+        setStatusMessage(null);
+        setLoading(false);
+        return syntheticData;
+      }
 
       const performFetch = async (forceRefresh: boolean) => {
         const q = new URLSearchParams({
@@ -540,7 +573,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
         }
       }
     },
-    [courseId, videoId, userId, sessionId, captureCurrentPlaybackPosition, tryRefreshAuthToken]
+    [courseId, videoId, userId, sessionId, directVideoUrl, videoTitle, captureCurrentPlaybackPosition, tryRefreshAuthToken]
   );
 
   // Initial load on lecture change
@@ -593,6 +626,17 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
       });
 
       captureCurrentPlaybackPosition();
+
+      // Direct Firestore links fail straight to clear error + Retry (no redundant server API retry loop)
+      if (directVideoUrl) {
+        setStatusMessage(null);
+        setErrorState({
+          status: info.status,
+          reason: info.reason || 'Video could not be played.',
+          detail: info.detail || 'Check the video link or your internet connection, then tap Retry.'
+        });
+        return;
+      }
 
       // 1. Auto-retry up to MAX_AUTO_RETRIES (3) with a fresh video URL
       if (autoRetryCountRef.current < MAX_AUTO_RETRIES) {
@@ -695,6 +739,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
       selectedHlsLevel,
       hlsLevels,
       normalizedUrlQualities,
+      directVideoUrl,
       videoData?.player_url,
       captureCurrentPlaybackPosition,
       loadVideoDetails,
@@ -720,7 +765,8 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
     const setupStream = async () => {
       const activeQualityItem = normalizedUrlQualities.find((q) => q.url === selectedQualityUrl);
       let streamType = detectVideoTypeSync(selectedQualityUrl, videoData, activeQualityItem);
-      const streamSrc = toProxiedStreamUrl(selectedQualityUrl);
+      const isDirect = Boolean(directVideoUrl && selectedQualityUrl === directVideoUrl.trim());
+      const streamSrc = isDirect ? selectedQualityUrl : toProxiedStreamUrl(selectedQualityUrl);
 
       // If extension/type is unknown, probe proxy HEAD for exact Content-Type / X-Video-Type
       if (streamType === 'unknown' && streamSrc.startsWith('/video?')) {
@@ -758,7 +804,14 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
       if (cancelled || gen !== loadGenRef.current) return;
       setDetectedType(streamType);
 
-      if (streamType === 'hls' && Hls.isSupported()) {
+      // Safari / iPhone prefer native HLS playback for .m3u8 links
+      const isSafariOrIOS =
+        /safari/i.test(navigator.userAgent) &&
+        !/chrome|crios|android|edg/i.test(navigator.userAgent);
+      const canNativeHls = video.canPlayType('application/vnd.apple.mpegurl') !== '';
+      const useNativeHls = streamType === 'hls' && canNativeHls && isSafariOrIOS;
+
+      if (streamType === 'hls' && !useNativeHls && Hls.isSupported()) {
         const hls = new Hls({
           enableWorker: true,
           lowLatencyMode: false,

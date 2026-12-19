@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Reference Firestore Security Rules for project: l2rrwa
+// Paste into Firebase Console -> Firestore Database -> Rules
+// App is strictly read-only; manage data from Firebase Console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Compact batch index (single document read on home screen)
+    match /meta/batchIndex {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Batch metadata documents
+    match /batches/{batchId} {
+      allow read: if true;
+      allow write: if false;
+
+      // Lectures subcollection (paginated 20 at a time)
+      match /lectures/{lectureId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

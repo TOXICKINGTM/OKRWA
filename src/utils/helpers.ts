@@ -1,7 +1,21 @@
-export const APP_ICON =
-  '/api/img_proxy?url=' +
-  encodeURIComponent('https://nocache-appxdb-v2.classx.co.in/subject/2026-08-24-0.3585213204950797.webp');
+export const APP_ICON_DIRECT =
+  'https://nocache-appxdb-v2.classx.co.in/subject/2026-08-24-0.3585213204950797.webp';
+export const APP_ICON = '/api/img_proxy?url=' + encodeURIComponent(APP_ICON_DIRECT);
 export const TELEGRAM_URL = 'https://t.me/rojgaarwithankit';
+
+/**
+ * Extracts the original https/http image URL from a relative /api/img_proxy?url=... path.
+ * Used as a fallback so thumbnails keep working even when re-hosted without the Node proxy.
+ */
+export function extractDirectImageUrl(rawUrl?: string): string | null {
+  if (!rawUrl || !rawUrl.startsWith('/api/img_proxy?')) return null;
+  try {
+    const parsed = new URL(rawUrl, 'https://placeholder.local');
+    const target = parsed.searchParams.get('url') || '';
+    if (/^https?:\/\//i.test(target)) return target;
+  } catch {}
+  return null;
+}
 
 // Deterministic gradient / badge generation for batches without thumbnails
 export function getBatchBanner(title: string): { bg: string; badge: string; icon: string } {

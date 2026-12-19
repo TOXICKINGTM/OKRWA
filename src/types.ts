@@ -67,6 +67,36 @@ export interface ContentItem {
   videos_count?: string | number;
   files_count?: string | number;
   tests_count?: string | number;
+  videoUrl?: string;
+  subject?: string;
+  order?: number;
+}
+
+export interface FirestoreBatchIndexItem {
+  id: string;
+  name: string;
+  thumbnail: string;
+  category: string;
+  isFree?: boolean;
+}
+
+export interface FirestoreBatchDetail {
+  id: string;
+  name: string;
+  description: string;
+  thumbnail: string;
+  category: string;
+  isFree: boolean;
+  createdAt?: string;
+}
+
+export interface FirestoreLectureItem {
+  id: string;
+  title: string;
+  videoUrl: string;
+  subject: string;
+  order: number;
+  createdAt?: string;
 }
 
 export type DetectedVideoType = 'youtube' | 'hls' | 'mp4' | 'iframe' | 'pdf' | 'unknown';

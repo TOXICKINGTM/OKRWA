@@ -1014,6 +1014,117 @@ function readPublicBatchesFile(): {
   return { newList: [], oldList: [], categories: [] };
 }
 
+const GITHUB_CATALOG_PATH = 'public/batches.json';
+const GITHUB_REPO_PATTERN = /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/;
+const GITHUB_BRANCH_PATTERN = /^[a-zA-Z0-9_./-]+$/;
+let lastSyncedCatalogHash = '';
+let pendingCatalogSyncContent: string | null = null;
+let catalogSyncTimer: ReturnType<typeof setTimeout> | null = null;
+let catalogSyncInFlight = false;
+
+function computeGitBlobSha(content: string): string {
+  const buf = Buffer.from(content, 'utf8');
+  return crypto
+    .createHash('sha1')
+    .update(`blob ${buf.length}\0`)
+    .update(buf)
+    .digest('hex');
+}
+
+async function pushCatalogToGitHub(serialized: string, attempt = 0): Promise<void> {
+  const token = process.env.GITHUB_TOKEN?.trim() || '';
+  const repo = process.env.GITHUB_REPO?.trim() || '';
+  const branch = process.env.GITHUB_BRANCH?.trim() || 'main';
+
+  if (!token || !repo) return;
+  if (!GITHUB_REPO_PATTERN.test(repo) || !GITHUB_BRANCH_PATTERN.test(branch)) {
+    console.warn('GitHub catalog sync skipped: invalid GITHUB_REPO or GITHUB_BRANCH format.');
+    return;
+  }
+
+  const contentHash = crypto.createHash('sha256').update(serialized, 'utf8').digest('hex');
+  if (contentHash === lastSyncedCatalogHash) return;
+
+  const baseUrl = `https://api.github.com/repos/${repo}/contents/${GITHUB_CATALOG_PATH}`;
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'rwa-portal-catalog-sync'
+  };
+
+  let existingSha: string | undefined;
+  const getRes = await fetch(`${baseUrl}?ref=${encodeURIComponent(branch)}`, {
+    method: 'GET',
+    headers,
+    signal: AbortSignal.timeout(15000)
+  });
+
+  if (getRes.ok) {
+    const meta = (await getRes.json()) as { sha?: string };
+    existingSha = meta.sha;
+    if (existingSha && existingSha === computeGitBlobSha(serialized)) {
+      lastSyncedCatalogHash = contentHash;
+      return;
+    }
+  } else if (getRes.status !== 404) {
+    console.warn(`GitHub catalog sync GET failed with HTTP ${getRes.status}`);
+    return;
+  }
+
+  const putBody: Record<string, string> = {
+    message: 'chore: update public batch catalog',
+    content: Buffer.from(serialized, 'utf8').toString('base64'),
+    branch
+  };
+  if (existingSha) putBody.sha = existingSha;
+
+  const putRes = await fetch(baseUrl, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify(putBody),
+    signal: AbortSignal.timeout(20000)
+  });
+
+  if (putRes.status === 409 && attempt < 1) {
+    await pushCatalogToGitHub(serialized, attempt + 1);
+    return;
+  }
+
+  if (putRes.ok) {
+    lastSyncedCatalogHash = contentHash;
+  } else {
+    console.warn(`GitHub catalog sync PUT failed with HTTP ${putRes.status}`);
+  }
+}
+
+function scheduleGitHubCatalogSync(serialized: string) {
+  const token = process.env.GITHUB_TOKEN?.trim() || '';
+  const repo = process.env.GITHUB_REPO?.trim() || '';
+  if (!token || !repo) return;
+
+  pendingCatalogSyncContent = serialized;
+  if (catalogSyncTimer) clearTimeout(catalogSyncTimer);
+  catalogSyncTimer = setTimeout(() => {
+    catalogSyncTimer = null;
+    if (catalogSyncInFlight || !pendingCatalogSyncContent) return;
+    const payload = pendingCatalogSyncContent;
+    pendingCatalogSyncContent = null;
+    catalogSyncInFlight = true;
+    pushCatalogToGitHub(payload)
+      .catch((err: unknown) => {
+        console.warn('GitHub catalog sync error:', (err as Error).message);
+      })
+      .finally(() => {
+        catalogSyncInFlight = false;
+        if (pendingCatalogSyncContent) {
+          scheduleGitHubCatalogSync(pendingCatalogSyncContent);
+        }
+      });
+  }, 8000);
+}
+
 function writePublicBatchesFile(
   list: NormalizedBatch[],
   oldList: NormalizedBatch[] = [],
@@ -1051,6 +1162,7 @@ function writePublicBatchesFile(
       time: Date.now(),
       data: { new: clientList, old: [], categories, total: clientList.length }
     });
+    scheduleGitHubCatalogSync(serialized);
   } catch (err) {
     console.warn('Could not persist public/batches.json:', (err as Error).message);
   }

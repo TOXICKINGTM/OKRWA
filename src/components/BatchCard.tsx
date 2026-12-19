@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Play, Bookmark, Check } from 'lucide-react';
 import type { Batch } from '../types.ts';
-import { APP_ICON } from '../utils/helpers.ts';
+import { APP_ICON, APP_ICON_DIRECT, extractDirectImageUrl } from '../utils/helpers.ts';
 
 interface BatchCardProps {
   batch: Batch;
@@ -20,13 +20,16 @@ export const BatchCard: React.FC<BatchCardProps> = ({
   onOpenBatch,
   index
 }) => {
-  const [imgError, setImgError] = useState(false);
+  const [imgStage, setImgStage] = useState<'primary' | 'direct' | 'failed'>('primary');
+  const [iconSrc, setIconSrc] = useState<string>(APP_ICON);
 
   React.useEffect(() => {
-    setImgError(false);
+    setImgStage('primary');
   }, [batch.thumbnail]);
 
-  const hasRealThumb = Boolean(batch.thumbnail && batch.thumbnail.trim() !== '' && !imgError);
+  const directThumbUrl = extractDirectImageUrl(batch.thumbnail);
+  const activeThumbSrc = imgStage === 'direct' ? directThumbUrl || '' : batch.thumbnail;
+  const hasRealThumb = Boolean(activeThumbSrc && activeThumbSrc.trim() !== '' && imgStage !== 'failed');
   const isWarmAccent = index % 2 === 0;
 
   const handleEnrollClick = (e: React.MouseEvent) => {
@@ -87,19 +90,33 @@ export const BatchCard: React.FC<BatchCardProps> = ({
       <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-white/[0.04]">
         {hasRealThumb ? (
           <img
-            src={batch.thumbnail}
+            src={activeThumbSrc}
             alt={batch.title}
             loading="lazy"
+            decoding="async"
+            width={480}
+            height={270}
             referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
+            onError={() => {
+              if (imgStage === 'primary' && directThumbUrl) {
+                setImgStage('direct');
+              } else {
+                setImgStage('failed');
+              }
+            }}
             className="w-full h-full object-cover"
           />
         ) : (
           <div className="w-full h-full bg-white flex items-center justify-center p-4">
             <img
-              src={APP_ICON}
+              src={iconSrc}
               alt={batch.title}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
+              onError={() => {
+                if (iconSrc !== APP_ICON_DIRECT) setIconSrc(APP_ICON_DIRECT);
+              }}
               className="h-full max-h-32 w-auto object-contain"
             />
           </div>
