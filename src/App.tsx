@@ -470,43 +470,41 @@ export default function App() {
               </div>
             )}
 
-            {/* Search Bar + Manual Refresh Button */}
-            <div className="flex items-center gap-2 w-full mb-4">
-              <div className="relative flex-1 min-w-0 group">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-zinc-500 group-focus-within:text-zinc-300 transition-colors">
-                  <Search className="w-4 h-4" />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search batches..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-[#101218] border border-white/[0.08] text-white text-sm rounded-2xl pl-11 pr-10 py-3.5 placeholder:text-zinc-500 focus:outline-none focus:border-white/25 focus:bg-[#141720] transition-colors"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-white"
-                    aria-label="Clear search"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
+            {/* Search Bar (matches original clean full-width layout) */}
+            <div className="relative w-full mb-4 group">
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-zinc-500 group-focus-within:text-zinc-300 transition-colors">
+                <Search className="w-4 h-4" />
               </div>
-
-              <button
-                type="button"
-                onClick={() => void loadBatchIndex({ forceRefresh: true })}
-                disabled={loadingBatches || isPullRefreshing}
-                className="h-[50px] w-[50px] shrink-0 rounded-2xl bg-[#101218] hover:bg-[#161a24] border border-white/[0.08] flex items-center justify-center text-zinc-300 hover:text-white disabled:opacity-50 transition-colors"
-                title="Refresh batches (1 min cooldown)"
-                aria-label="Refresh batches"
-              >
-                <RefreshCw
-                  className={`w-4 h-4 ${loadingBatches || isPullRefreshing ? 'animate-spin' : ''}`}
-                />
-              </button>
+              <input
+                type="text"
+                placeholder="Search Rojgar With Ankit batches..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-[#101218] border border-white/[0.08] text-white text-sm rounded-2xl pl-11 pr-11 py-3.5 placeholder:text-zinc-500 focus:outline-none focus:border-white/25 focus:bg-[#141720] transition-colors"
+              />
+              {searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-white"
+                  aria-label="Clear search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void loadBatchIndex({ forceRefresh: true })}
+                  disabled={loadingBatches || isPullRefreshing}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-zinc-200 disabled:opacity-50 transition-colors"
+                  title="Refresh batches (1 min cooldown)"
+                  aria-label="Refresh batches"
+                >
+                  <RefreshCw
+                    className={`w-4 h-4 ${loadingBatches || isPullRefreshing ? 'animate-spin' : ''}`}
+                  />
+                </button>
+              )}
             </div>
 
             {/* Category Filter Strip (device-side) */}
