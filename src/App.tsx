@@ -102,7 +102,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Enrolled list (persisted in localStorage & synced to backend when logged in)
+  // Enrolled/saved list (persisted in localStorage & synced to backend when logged in)
   const [enrolledIds, setEnrolledIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(ENROLLED_STORAGE_KEY);
@@ -111,6 +111,7 @@ export default function App() {
       return [];
     }
   });
+  const [unlockedIds, setUnlockedIds] = useState<string[]>([]);
 
   // Active user session (persisted with opaque sessionId only; RWA auth tokens stay server-side)
   const [session, setSession] = useState<UserSession | null>(() => {
@@ -177,9 +178,13 @@ export default function App() {
             ? data.enrolledIds.map(String)
             : [];
           const unpinnedSet = new Set(getUnpinnedLocal());
-          const serverUnlockedIds = Array.isArray(data?.unlockedIds)
-            ? data.unlockedIds.map(String).filter((id: string) => !unpinnedSet.has(id))
+          const rawUnlockedIds = Array.isArray(data?.unlockedIds)
+            ? data.unlockedIds.map(String)
             : [];
+          if (rawUnlockedIds.length > 0) {
+            setUnlockedIds((prev) => mergeUniqueStrings(prev, rawUnlockedIds));
+          }
+          const serverUnlockedIds = rawUnlockedIds.filter((id: string) => !unpinnedSet.has(id));
           const combinedServerEnrolled = mergeUniqueStrings(accountEnrolledIds, serverUnlockedIds);
 
           if (Array.isArray(data?.categories) && data.categories.length > 0) {
@@ -241,6 +246,9 @@ export default function App() {
               try {
                 localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessData.session));
               } catch {}
+            }
+            if (Array.isArray(sessData.unlockedIds) && sessData.unlockedIds.length > 0) {
+              setUnlockedIds((prev) => mergeUniqueStrings(prev, sessData.unlockedIds!.map(String)));
             }
             const restoredIds = mergeUniqueStrings(sessData.enrolledIds, sessData.unlockedIds);
             if (restoredIds.length > 0) {
@@ -346,6 +354,9 @@ export default function App() {
       localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(payload.session));
     } catch {}
 
+    if (Array.isArray(payload.unlockedIds) && payload.unlockedIds.length > 0) {
+      setUnlockedIds((prev) => mergeUniqueStrings(prev, payload.unlockedIds!.map(String)));
+    }
     const verifiedIncoming = mergeUniqueStrings(payload.enrolledIds, payload.unlockedIds);
     const verifiedSet = new Set(verifiedIncoming);
     saveUnpinnedLocal(getUnpinnedLocal().filter((id) => !verifiedSet.has(id)));
@@ -391,6 +402,9 @@ export default function App() {
         unlockedIds?: string[];
         syncedBatches?: Batch[];
       };
+      if (Array.isArray(data.unlockedIds) && data.unlockedIds.length > 0) {
+        setUnlockedIds((prev) => mergeUniqueStrings(prev, data.unlockedIds!.map(String)));
+      }
       const syncedIds = mergeUniqueStrings(data.enrolledIds, data.unlockedIds);
       const syncedSet = new Set(syncedIds);
       saveUnpinnedLocal(getUnpinnedLocal().filter((id) => !syncedSet.has(id)));
@@ -424,6 +438,7 @@ export default function App() {
       } catch {}
     }
     setSession(null);
+    setShowLoginModal(false);
     try {
       localStorage.removeItem(SESSION_STORAGE_KEY);
     } catch {}
@@ -537,6 +552,25 @@ export default function App() {
     }
   };
 
+  if (!session) {
+    return (
+      <div className="min-h-screen w-full bg-[#06070a] text-zinc-100">
+        <LoginModal
+          isOpen={true}
+          required={true}
+          onClose={() => {}}
+          session={null}
+          enrolledCount={enrolledIds.length}
+          localEnrolledIds={enrolledIds}
+          localBatches={batches}
+          onLoginSuccess={handleLoginSuccess}
+          onSyncNow={handleSyncNow}
+          onLogout={handleLogout}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col font-sans page-bg text-zinc-100">
       {/* Top Navbar (home view only; CourseView renders its own batch header) */}
@@ -639,6 +673,10 @@ export default function App() {
                     key={batch.id}
                     batch={batch}
                     isEnrolled={enrolledIds.includes(String(batch.id))}
+                    isUnlocked={
+                      Boolean(batch.isFree || batch.access === 'free') ||
+                      unlockedIds.includes(String(batch.id))
+                    }
                     onToggleEnroll={handleToggleEnroll}
                     onOpenBatch={handleOpenBatch}
                     index={index}

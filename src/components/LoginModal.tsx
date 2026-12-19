@@ -18,6 +18,7 @@ import type { Batch, UserSession } from '../types.ts';
 interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
+  required?: boolean;
   session: UserSession | null;
   enrolledCount: number;
   localEnrolledIds: string[];
@@ -36,6 +37,7 @@ interface LoginModalProps {
 export const LoginModal: React.FC<LoginModalProps> = ({
   isOpen,
   onClose,
+  required = false,
   session,
   enrolledCount,
   localEnrolledIds,
@@ -159,7 +161,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         setResetToken(null);
         setNewPassword('');
         setStatus({ type: 'success', msg: 'Logged in & RWA batches synced!' });
-        setTimeout(() => onClose(), 450);
+        if (!required) setTimeout(() => onClose(), 450);
       } else {
         setStatus({ type: 'error', msg: data.msg || 'Could not complete password update.' });
       }
@@ -229,7 +231,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         setOtp('');
         setOtpRequestId('');
         setStatus({ type: 'success', msg: 'Logged in & RWA batches synced!' });
-        setTimeout(() => onClose(), 450);
+        if (!required) setTimeout(() => onClose(), 450);
       } else {
         setStatus({ type: 'error', msg: data.msg || 'Invalid OTP or login failed.' });
       }
@@ -365,7 +367,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       setPassword('');
       setShowPassword(false);
       setStatus({ type: 'success', msg: 'Logged in & RWA batches synced!' });
-      setTimeout(() => onClose(), 450);
+      if (!required) setTimeout(() => onClose(), 450);
     } catch {
       setStatus({ type: 'error', msg: 'Network error while signing in.' });
     } finally {
@@ -402,16 +404,22 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="absolute inset-0" onClick={onClose} />
+    <div
+      className={`fixed inset-0 z-[60] flex items-center justify-center p-4 ${
+        required ? 'bg-[#06070a]' : 'bg-black/80 backdrop-blur-md'
+      }`}
+    >
+      {!required && <div className="absolute inset-0" onClick={onClose} />}
       <div className="relative w-full max-w-md bg-[#0d0f15] border border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl z-10 overflow-hidden">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-full bg-white/5 hover:bg-white/10 transition-colors"
-          aria-label="Close"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {!required && (
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+            aria-label="Close"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        )}
 
         <div className="mb-5">
           <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-blue-400 mb-1">

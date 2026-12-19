@@ -63,14 +63,19 @@ export interface ContentItem {
   course_id?: string;
   live_status?: number | string;
   locked?: boolean;
+  has_video?: boolean;
   videos_count?: string | number;
   files_count?: string | number;
   tests_count?: string | number;
 }
 
+export type DetectedVideoType = 'youtube' | 'hls' | 'mp4' | 'iframe' | 'pdf' | 'unknown';
+
 export interface VideoQuality {
   quality: string;
   url: string;
+  height?: number;
+  type?: DetectedVideoType;
   player_url?: string;
 }
 
@@ -80,6 +85,8 @@ export interface VideoDetails {
   course_id: string;
   title: string;
   thumbnail?: string;
+  video_type?: DetectedVideoType;
+  pdf_only?: boolean;
   decoded_video_link?: string;
   file_link?: string;
   player_url?: string;
@@ -87,6 +94,9 @@ export interface VideoDetails {
   decoded_pdf_link?: string | null;
   class_pdfs?: AttachedPdf[];
   source?: string;
+  status?: number;
+  reason?: string;
+  error?: string;
 }
 
 export interface BreadcrumbItem {

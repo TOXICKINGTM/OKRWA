@@ -6,6 +6,7 @@ import { APP_ICON } from '../utils/helpers.ts';
 interface BatchCardProps {
   batch: Batch;
   isEnrolled: boolean;
+  isUnlocked?: boolean;
   onToggleEnroll: (batchId: string | number) => void;
   onOpenBatch: (batch: Batch) => void;
   index: number;
@@ -14,6 +15,7 @@ interface BatchCardProps {
 export const BatchCard: React.FC<BatchCardProps> = ({
   batch,
   isEnrolled,
+  isUnlocked = false,
   onToggleEnroll,
   onOpenBatch,
   index
@@ -62,14 +64,22 @@ export const BatchCard: React.FC<BatchCardProps> = ({
           type="button"
           onClick={handleEnrollClick}
           className={`inline-flex items-center gap-1 text-[11px] font-semibold tracking-wide transition-colors px-2 py-1 rounded-lg whitespace-nowrap shrink-0 ${
-            isEnrolled
+            isUnlocked
               ? 'text-emerald-400 bg-emerald-500/10'
+              : isEnrolled
+              ? 'text-blue-300 bg-blue-500/10'
               : 'text-zinc-500 hover:text-zinc-200'
           }`}
-          title={isEnrolled ? 'Remove from Enrolled' : 'Save to Enrolled'}
+          title={
+            isUnlocked
+              ? 'Permanently Unlocked (Tap to unpin)'
+              : isEnrolled
+              ? 'Remove from Saved Batches'
+              : 'Save Batch'
+          }
         >
-          {isEnrolled ? <Check className="w-3 h-3" /> : <Bookmark className="w-3 h-3" />}
-          <span>{isEnrolled ? 'Enrolled' : 'Save'}</span>
+          {isUnlocked || isEnrolled ? <Check className="w-3 h-3" /> : <Bookmark className="w-3 h-3" />}
+          <span>{isUnlocked ? 'Unlocked' : isEnrolled ? 'Saved' : 'Save'}</span>
         </button>
       </div>
 

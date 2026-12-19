@@ -4,13 +4,16 @@ import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
 import net from 'net';
+import { Readable } from 'stream';
+import type { ReadableStream as WebReadableStream } from 'stream/web';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+app.set('trust proxy', 1);
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '5mb' }));
 
@@ -128,26 +131,43 @@ function isSafeRemoteUrl(rawUrl?: string): boolean {
   }
 }
 
-async function safeProxyFetch(
+async function safeProxyFetchDetailed(
   rawUrl: string,
   headers: Record<string, string>,
-  maxRedirects = 4
-): Promise<globalThis.Response> {
+  options: { method?: string; maxRedirects?: number; timeoutMs?: number } = {}
+): Promise<{ response: globalThis.Response; finalUrl: string }> {
+  const maxRedirects = options.maxRedirects ?? 4;
+  const method = options.method || 'GET';
+  const timeoutMs = options.timeoutMs ?? 20000;
   let currentUrl = rawUrl;
   for (let hop = 0; hop <= maxRedirects; hop++) {
     if (!isSafeRemoteUrl(currentUrl)) {
       throw new Error('Blocked unsafe remote URL');
     }
-    const res = await fetch(currentUrl, { headers, redirect: 'manual' });
+    const res = await fetch(currentUrl, {
+      method,
+      headers,
+      redirect: 'manual',
+      signal: AbortSignal.timeout(timeoutMs)
+    });
     if (res.status >= 300 && res.status < 400) {
       const location = res.headers.get('location');
-      if (!location) return res;
+      if (!location) return { response: res, finalUrl: currentUrl };
       currentUrl = new URL(location, currentUrl).toString();
       continue;
     }
-    return res;
+    return { response: res, finalUrl: currentUrl };
   }
   throw new Error('Too many redirects');
+}
+
+async function safeProxyFetch(
+  rawUrl: string,
+  headers: Record<string, string>,
+  maxRedirects = 4
+): Promise<globalThis.Response> {
+  const { response } = await safeProxyFetchDetailed(rawUrl, headers, { maxRedirects });
+  return response;
 }
 
 function wrapImgProxy(url?: string): string {
@@ -243,9 +263,30 @@ interface RwaFreeCourseRaw {
   thumbnailUrl?: string;
 }
 
-const DATA_DIR = path.resolve(
-  process.env.RWA_DATA_DIR?.trim() || process.env.DATA_DIR?.trim() || path.join(__dirname, '.data')
-);
+function resolveDataDir(): string {
+  const envDir = process.env.RWA_DATA_DIR?.trim() || process.env.DATA_DIR?.trim();
+  if (envDir) return path.resolve(envDir);
+
+  const repoDataDir = path.join(__dirname, 'data');
+  const dotDataDir = path.join(__dirname, '.data');
+  const sentinelFiles = [
+    'user_store.json',
+    'access_store.json',
+    'credentials.json',
+    'phone_password.json',
+    'otp_users.json'
+  ];
+
+  if (sentinelFiles.some((f) => fs.existsSync(path.join(repoDataDir, f)))) {
+    return repoDataDir;
+  }
+  if (sentinelFiles.some((f) => fs.existsSync(path.join(dotDataDir, f)))) {
+    return dotDataDir;
+  }
+  return repoDataDir;
+}
+
+const DATA_DIR = resolveDataDir();
 const USER_STORE_FILE = path.join(DATA_DIR, 'user_store.json');
 const ACCESS_STORE_FILE = path.join(DATA_DIR, 'access_store.json');
 const CREDENTIALS_FILE = path.join(DATA_DIR, 'credentials.json');
@@ -279,6 +320,41 @@ function ensureDataDir() {
     console.warn('Could not create data dir:', (err as Error).message);
   }
 }
+
+function seedDataDirFromBundledFiles() {
+  ensureDataDir();
+  const candidateSources = [path.join(__dirname, 'data'), path.join(__dirname, '.data')].filter(
+    (dir) => path.resolve(dir) !== DATA_DIR && fs.existsSync(dir)
+  );
+  if (candidateSources.length === 0) return;
+
+  const filesToSeed = [
+    'user_store.json',
+    'access_store.json',
+    'credentials.json',
+    'credentials.backup.json',
+    'phone_password.json',
+    'phone_password.backup.json',
+    'otp_users.json',
+    'otp_users.backup.json',
+    'catalog_cache.json',
+    'edited_batches.json'
+  ];
+
+  for (const srcDir of candidateSources) {
+    for (const fileName of filesToSeed) {
+      const srcPath = path.join(srcDir, fileName);
+      const destPath = path.join(DATA_DIR, fileName);
+      if (fs.existsSync(srcPath) && !fs.existsSync(destPath)) {
+        try {
+          fs.copyFileSync(srcPath, destPath);
+        } catch {}
+      }
+    }
+  }
+}
+
+seedDataDirFromBundledFiles();
 
 function atomicWriteJsonFile(filePath: string, data: unknown) {
   ensureDataDir();
@@ -390,9 +466,12 @@ interface PersistedStreamEntry {
   courseId: string;
   videoId: string;
   title: string;
+  video_type?: 'youtube' | 'hls' | 'mp4' | 'iframe' | 'pdf' | 'unknown';
+  pdf_only?: boolean;
   decoded_video_link: string;
   file_link?: string;
-  qualities?: Array<{ quality: string; url: string }>;
+  player_url?: string;
+  qualities?: Array<{ quality: string; url: string; height?: number; type?: string }>;
   decoded_pdf_link: string | null;
   class_pdfs?: Array<{ id: string; title: string; pdf_link: string }>;
   thumbnail?: string;
@@ -1632,11 +1711,68 @@ function reconcileAccessStoreOnStartup() {
   let changed = false;
   let userChanged = false;
 
-  // Hydrate accessStore from all three auth stores (enables redeploy/new-host migration with RWA_DATA_DIR alone)
+  // Build verified account -> courseId map from user_store.json ground truth first
+  const verifiedAccountCourses = new Set<string>();
+  for (const acc of Object.values(userStore.accounts)) {
+    const syncedIds = (acc.syncedBatches || []).map((b) => String(b.id));
+    if (!Array.isArray(acc.verifiedCourseIds)) {
+      acc.verifiedCourseIds = mergeUniqueIds(syncedIds);
+      userChanged = true;
+    } else if (Array.isArray(acc.syncedBatches) && acc.syncedBatches.length > 0) {
+      const verifiedSet = new Set(acc.verifiedCourseIds.map(String));
+      const cleanSynced = acc.syncedBatches.filter((b) => verifiedSet.has(String(b.id)));
+      if (cleanSynced.length !== acc.syncedBatches.length) {
+        acc.syncedBatches = cleanSynced;
+        userChanged = true;
+      }
+    }
+    const baseVerified = mergeUniqueIds(
+      acc.verifiedCourseIds,
+      (acc.syncedBatches || []).map((b) => String(b.id))
+    );
+    for (const cid of baseVerified) {
+      verifiedAccountCourses.add(`${acc.accountKey}::${String(cid)}`);
+    }
+    for (const [childId, parentId] of Object.entries(accessStore.courseParents)) {
+      if (baseVerified.includes(String(parentId))) {
+        verifiedAccountCourses.add(`${acc.accountKey}::${String(childId)}`);
+      }
+    }
+  }
+
+  // Hydrate accessStore from all three auth stores (pruning stale unverified course IDs for known accounts)
   for (const bucket of ALL_AUTH_BUCKETS) {
+    let bucketChanged = false;
     for (const rec of Object.values(bucket.store.users)) {
       const recAccKey =
         rec.accountKey || getAccountKey(rec.id, rec.phone || undefined, rec.loginId || undefined);
+      const hasAccountTruth = Boolean(userStore.accounts[recAccKey]);
+
+      if (hasAccountTruth) {
+        const origIds = Array.isArray(rec.unlockedBatchIds) ? rec.unlockedBatchIds : [];
+        const cleanIds = origIds.filter((cid) =>
+          verifiedAccountCourses.has(`${recAccKey}::${String(cid)}`)
+        );
+        if (cleanIds.length !== origIds.length) {
+          rec.unlockedBatchIds = cleanIds;
+          bucketChanged = true;
+        }
+        if (Array.isArray(rec.unlockedBatches)) {
+          const origBatches = rec.unlockedBatches;
+          const cleanBatches = origBatches.filter((b) =>
+            b?.id ? verifiedAccountCourses.has(`${recAccKey}::${String(b.id)}`) : false
+          );
+          if (cleanBatches.length !== origBatches.length) {
+            rec.unlockedBatches = cleanBatches;
+            bucketChanged = true;
+          }
+        }
+      } else {
+        for (const cid of rec.unlockedBatchIds || []) {
+          verifiedAccountCourses.add(`${recAccKey}::${String(cid)}`);
+        }
+      }
+
       const hydratedBatches: NormalizedBatch[] = (rec.unlockedBatches || [])
         .filter((b) => Boolean(b && b.id && b.title))
         .map((b) => ({
@@ -1662,15 +1798,13 @@ function reconcileAccessStoreOnStartup() {
         changed = true;
       }
     }
+    if (bucketChanged) {
+      saveAuthBucket(bucket);
+    }
   }
 
   for (const acc of Object.values(userStore.accounts)) {
     const syncedIds = (acc.syncedBatches || []).map((b) => String(b.id));
-    if (!Array.isArray(acc.verifiedCourseIds)) {
-      // Backfill legacy user_store.json accounts safely without requiring re-login
-      acc.verifiedCourseIds = mergeUniqueIds(syncedIds, acc.enrolledIds);
-      userChanged = true;
-    }
     const courseIds = mergeUniqueIds(acc.verifiedCourseIds, syncedIds);
     if (
       recordUnlockedCourses({
@@ -1680,6 +1814,42 @@ function reconcileAccessStoreOnStartup() {
         persist: false
       })
     ) {
+      changed = true;
+    }
+  }
+
+  // Prune false-positive unlockedCourses entries (e.g. from demo lessons or bookmarked unowned paid courses)
+  for (const [cid, entry] of Object.entries(accessStore.unlockedCourses)) {
+    const keys = entry.accountKeys || [];
+    if (keys.length === 0) continue;
+    const allKnownAccounts = keys.every((k) => Boolean(userStore.accounts[k]));
+    const anyVerified = keys.some((k) => verifiedAccountCourses.has(`${k}::${cid}`));
+    if (allKnownAccounts && !anyVerified) {
+      delete accessStore.unlockedCourses[cid];
+      changed = true;
+    }
+  }
+
+  // Prune stale folderCache / extrasCache snapshots marked unlocked for unowned paid courses
+  for (const [fKey, fEntry] of Object.entries(accessStore.folderCache)) {
+    if (
+      fEntry.unlocked &&
+      !fEntry.courseId.startsWith('free_') &&
+      !fEntry.parentId.startsWith('__DEMO__:') &&
+      !fEntry.parentId.startsWith('__FCHAP__:') &&
+      !accessStore.unlockedCourses[fEntry.courseId]
+    ) {
+      delete accessStore.folderCache[fKey];
+      changed = true;
+    }
+  }
+  for (const [eKey, eEntry] of Object.entries(accessStore.extrasCache)) {
+    if (
+      eEntry.unlocked &&
+      !eEntry.courseId.startsWith('free_') &&
+      !accessStore.unlockedCourses[eEntry.courseId]
+    ) {
+      delete accessStore.extrasCache[eKey];
       changed = true;
     }
   }
@@ -1716,41 +1886,75 @@ async function rwaFetchJson<T = Record<string, unknown>>(
     body?: unknown;
     token?: string;
     deviceId?: string;
+    retries?: number;
   } = {}
-): Promise<{ ok: boolean; status: number; data: T | null }> {
+): Promise<{ ok: boolean; status: number; data: T | null; errorReason?: string }> {
   const url = endpoint.startsWith('http') ? endpoint : `${RWA_API_BASE}${endpoint}`;
-  const headers: Record<string, string> = {
-    ...buildDeviceHeaders(options.deviceId)
-  };
-  if (options.token) {
-    headers.Authorization = `Bearer ${options.token}`;
+  const method = (options.method || 'GET').toUpperCase();
+  const maxAttempts = method === 'GET' ? (options.retries ?? 2) : 1;
+
+  let lastStatus = 502;
+  let lastData: T | null = null;
+  let lastReason = '';
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const headers: Record<string, string> = {
+      ...buildDeviceHeaders(options.deviceId),
+      'Accept-Language': 'en-US,en;q=0.9',
+      'Cache-Control': 'no-cache'
+    };
+    if (options.token) {
+      headers.Authorization = `Bearer ${options.token}`;
+    }
+
+    try {
+      const res = await fetch(url, {
+        method,
+        headers,
+        signal: AbortSignal.timeout(15000),
+        ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {})
+      });
+      const text = await res.text();
+      let parsed: T | null = null;
+      try {
+        parsed = text ? (JSON.parse(text) as T) : null;
+      } catch {
+        parsed = null;
+      }
+      lastStatus = res.status;
+      lastData = parsed;
+      lastReason = res.statusText || '';
+
+      if (res.ok || (res.status >= 400 && res.status < 500 && res.status !== 429)) {
+        return { ok: res.ok, status: res.status, data: parsed, errorReason: lastReason };
+      }
+    } catch (err) {
+      lastStatus = 502;
+      lastReason = (err as Error)?.message || 'Upstream network request failed';
+    }
+
+    if (attempt < maxAttempts) {
+      await new Promise((r) => setTimeout(r, 350 * attempt));
+    }
   }
 
-  const res = await fetch(url, {
-    method: options.method || 'GET',
-    headers,
-    ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {})
-  });
-  const text = await res.text();
-  let parsed: T | null = null;
-  try {
-    parsed = text ? (JSON.parse(text) as T) : null;
-  } catch {
-    parsed = null;
-  }
-  return { ok: res.ok, status: res.status, data: parsed };
+  return { ok: false, status: lastStatus, data: lastData, errorReason: lastReason };
 }
 
 async function ensureFreshAccountToken(
   account: UserAccountRecord,
   forceRefresh = false
 ): Promise<UserAccountRecord> {
-  if (!account.token && !account.refreshToken) return account;
   const expMs = account.accessTokenExpiresAt ? Date.parse(account.accessTokenExpiresAt) : NaN;
   const needsRefresh =
     forceRefresh || !account.token || (Number.isFinite(expMs) && expMs - Date.now() <= 90_000);
 
-  if (needsRefresh && account.refreshToken) {
+  if (!needsRefresh) {
+    return account;
+  }
+
+  let refreshedOk = false;
+  if (account.refreshToken) {
     try {
       const refreshRes = await rwaFetchJson<{
         accessToken?: string;
@@ -1776,6 +1980,7 @@ async function ensureFreshAccountToken(
           if (nextRefresh) account.refreshToken = nextRefresh;
           if (nextExp) account.accessTokenExpiresAt = nextExp;
           account.updatedAt = new Date().toISOString();
+          refreshedOk = true;
 
           for (const sess of Object.values(userStore.sessions)) {
             if (sess.accountKey === account.accountKey) {
@@ -1789,6 +1994,14 @@ async function ensureFreshAccountToken(
       }
     } catch {}
   }
+
+  if (!refreshedOk && (forceRefresh || !account.token || (Number.isFinite(expMs) && expMs <= Date.now()))) {
+    const reauthed = await ensureAccountFromCredentials(account.accountKey, forceRefresh);
+    if (reauthed?.token) {
+      return reauthed;
+    }
+  }
+
   return account;
 }
 
@@ -1860,9 +2073,12 @@ interface CourseAccessContext {
   fallbackCandidates: AuthCandidate[];
 }
 
-async function ensureAccountFromCredentials(accountKey: string): Promise<UserAccountRecord | null> {
+async function ensureAccountFromCredentials(
+  accountKey: string,
+  ignoreCooldown = false
+): Promise<UserAccountRecord | null> {
   const existing = userStore.accounts[accountKey];
-  if (existing && (existing.token || existing.refreshToken)) {
+  if (!ignoreCooldown && existing && (existing.token || existing.refreshToken)) {
     return existing;
   }
 
@@ -1890,7 +2106,7 @@ async function ensureAccountFromCredentials(accountKey: string): Promise<UserAcc
 
   const cooldownKey = `${matchedRecord.id}:${matchedRecord.password}`;
   const lastAttempt = credBootstrapCooldown.get(cooldownKey) || 0;
-  if (Date.now() - lastAttempt < 5 * 60 * 1000) {
+  if (!ignoreCooldown && Date.now() - lastAttempt < 5 * 60 * 1000) {
     return null;
   }
   credBootstrapCooldown.set(cooldownKey, Date.now());
@@ -1989,8 +2205,13 @@ async function resolveCourseAccessContext(
 
   const addCandidateFromAccount = async (acc: UserAccountRecord, targetList: AuthCandidate[], isActive = false) => {
     if (!acc || addedKeys.has(acc.accountKey)) return;
-    if (!acc.token && !acc.refreshToken) return;
-    const fresh = await ensureFreshAccountToken(acc);
+    let fresh = acc;
+    if (!fresh.token && !fresh.refreshToken) {
+      const reauthed = await ensureAccountFromCredentials(fresh.accountKey);
+      if (!reauthed) return;
+      fresh = reauthed;
+    }
+    fresh = await ensureFreshAccountToken(fresh);
     if (!fresh.token) return;
     addedKeys.add(fresh.accountKey);
     targetList.push({
@@ -2036,19 +2257,15 @@ async function resolveCourseAccessContext(
     }
   }
 
-  // 3. Any persisted account whose verified/synced/enrolled records include cid or parentCourseId
+  // 3. Any persisted account whose verified/synced records include cid or parentCourseId
   for (const acc of Object.values(userStore.accounts)) {
     const verified = acc.verifiedCourseIds || [];
     const synced = (acc.syncedBatches || []).map((b) => String(b.id));
-    const enrolled = acc.enrolledIds || [];
     const hasMatch =
       verified.includes(cid) ||
       synced.includes(cid) ||
-      enrolled.includes(cid) ||
       (parentCourseId
-        ? verified.includes(parentCourseId) ||
-          synced.includes(parentCourseId) ||
-          enrolled.includes(parentCourseId)
+        ? verified.includes(parentCourseId) || synced.includes(parentCourseId)
         : false);
     if (hasMatch) {
       await addCandidateFromAccount(acc, ownerCandidates, session?.accountKey === acc.accountKey);
@@ -2113,16 +2330,76 @@ async function resolveCourseAccessContext(
 }
 
 async function refreshCandidateToken(cand: AuthCandidate): Promise<AuthCandidate> {
+  const prevToken = cand.token;
   const acc = userStore.accounts[cand.accountKey];
   if (acc) {
     const fresh = await ensureFreshAccountToken(acc, true);
+    if (fresh.token && fresh.token !== prevToken) {
+      return {
+        ...cand,
+        token: fresh.token,
+        refreshToken: fresh.refreshToken,
+        accessTokenExpiresAt: fresh.accessTokenExpiresAt
+      };
+    }
+  } else if (cand.refreshToken) {
+    try {
+      const refreshRes = await rwaFetchJson<{
+        accessToken?: string;
+        refreshToken?: string;
+        accessTokenExpiresAt?: string;
+        session?: {
+          accessToken?: string;
+          refreshToken?: string;
+          accessTokenExpiresAt?: string;
+        };
+      }>('/app/auth/token/refresh', {
+        method: 'POST',
+        body: { refreshToken: cand.refreshToken },
+        deviceId: cand.deviceId
+      });
+      const nextAccess = refreshRes.data?.accessToken || refreshRes.data?.session?.accessToken;
+      const nextRefresh = refreshRes.data?.refreshToken || refreshRes.data?.session?.refreshToken;
+      const nextExp =
+        refreshRes.data?.accessTokenExpiresAt || refreshRes.data?.session?.accessTokenExpiresAt;
+      if (refreshRes.ok && nextAccess) {
+        for (const sess of Object.values(userStore.sessions)) {
+          if (sess.accountKey === cand.accountKey) {
+            sess.token = nextAccess;
+            if (nextRefresh) sess.refreshToken = nextRefresh;
+            if (nextExp) sess.accessTokenExpiresAt = nextExp;
+          }
+        }
+        saveUserStore();
+        return {
+          ...cand,
+          token: nextAccess,
+          refreshToken: nextRefresh || cand.refreshToken,
+          accessTokenExpiresAt: nextExp || cand.accessTokenExpiresAt
+        };
+      }
+    } catch {}
+  }
+
+  // Last-resort re-login from persisted password credentials if token refresh failed
+  const reauthed = await ensureAccountFromCredentials(cand.accountKey, true);
+  if (reauthed?.token && reauthed.token !== prevToken) {
+    for (const sess of Object.values(userStore.sessions)) {
+      if (sess.accountKey === cand.accountKey) {
+        sess.token = reauthed.token;
+        sess.refreshToken = reauthed.refreshToken;
+        sess.accessTokenExpiresAt = reauthed.accessTokenExpiresAt;
+      }
+    }
+    saveUserStore();
     return {
       ...cand,
-      token: fresh.token,
-      refreshToken: fresh.refreshToken,
-      accessTokenExpiresAt: fresh.accessTokenExpiresAt
+      token: reauthed.token,
+      refreshToken: reauthed.refreshToken,
+      accessTokenExpiresAt: reauthed.accessTokenExpiresAt
     };
   }
+
   return cand;
 }
 
@@ -2278,16 +2555,34 @@ async function rwaPaidCourseGet<T = Record<string, unknown>>(
   matchedAccountKey?: string;
 }> {
   const pathSuffix = subPath.startsWith('/') ? subPath : `/${subPath}`;
+  const isLessonsEndpoint =
+    !accessCtx.isFree && !pathSuffix.includes('demo-lessons') && pathSuffix.includes('/lessons');
+
+  const verifyOwnedLessonsUnlocked = (
+    payload: T | null,
+    publicLockedIds?: Set<string>
+  ): boolean => {
+    if (!payload || typeof payload !== 'object') return false;
+    if (!isLessonsEndpoint) return true;
+    const items = (payload as { items?: Array<{ id?: string | number; locked?: boolean }> }).items;
+    if (!Array.isArray(items) || items.length === 0) return false;
+    if (publicLockedIds && publicLockedIds.size > 0) {
+      return items.some((it) => publicLockedIds.has(String(it?.id ?? '')) && !Boolean(it?.locked));
+    }
+    return !items.some((it) => Boolean(it?.locked));
+  };
 
   const tryOwnedCandidate = async (candidate: AuthCandidate) => {
     let ownedRes = await rwaFetchJson<T>(`/digital-courses/paid-courses/owned${pathSuffix}`, {
       token: candidate.token,
       deviceId: candidate.deviceId
     });
-    if (ownedRes.status === 401 && candidate.refreshToken) {
+    if (ownedRes.status === 401 || (ownedRes.status === 403 && accessCtx.isPersistedUnlocked)) {
       const refreshed = await refreshCandidateToken(candidate);
       if (refreshed.token) {
         candidate.token = refreshed.token;
+        candidate.refreshToken = refreshed.refreshToken;
+        candidate.accessTokenExpiresAt = refreshed.accessTokenExpiresAt;
         ownedRes = await rwaFetchJson<T>(`/digital-courses/paid-courses/owned${pathSuffix}`, {
           token: refreshed.token,
           deviceId: refreshed.deviceId
@@ -2302,8 +2597,8 @@ async function rwaPaidCourseGet<T = Record<string, unknown>>(
   if (accessCtx.isPersistedUnlocked && accessCtx.candidates.length > 0) {
     for (const candidate of accessCtx.candidates) {
       const ownedRes = await tryOwnedCandidate(candidate);
-      if (ownedRes.ok && ownedRes.data) {
-        if (!accessCtx.isFree) {
+      if (ownedRes.ok && ownedRes.data && verifyOwnedLessonsUnlocked(ownedRes.data)) {
+        if (isLessonsEndpoint) {
           recordUnlockedCourses({
             courseIds: [accessCtx.courseId],
             accountKey: candidate.accountKey
@@ -2317,12 +2612,21 @@ async function rwaPaidCourseGet<T = Record<string, unknown>>(
   // 2. Public course endpoint
   const firstDevice = accessCtx.candidates[0]?.deviceId || accessCtx.fallbackCandidates[0]?.deviceId;
   const publicRes = await rwaFetchJson<
-    T & { error?: { code?: string; message?: string }; items?: Array<{ locked?: boolean }> }
+    T & {
+      error?: { code?: string; message?: string };
+      items?: Array<{ id?: string | number; locked?: boolean }>;
+    }
   >(`/digital-courses/paid-courses${pathSuffix}`, { deviceId: firstDevice });
 
-  const itemsLocked =
-    Array.isArray((publicRes.data as { items?: Array<{ locked?: boolean }> } | null)?.items) &&
-    ((publicRes.data as { items?: Array<{ locked?: boolean }> }).items || []).some((it) => Boolean(it?.locked));
+  const publicItems = Array.isArray(
+    (publicRes.data as { items?: Array<{ id?: string | number; locked?: boolean }> } | null)?.items
+  )
+    ? ((publicRes.data as { items?: Array<{ id?: string | number; locked?: boolean }> }).items || [])
+    : [];
+  const publicLockedIds = new Set(
+    publicItems.filter((it) => Boolean(it?.locked)).map((it) => String(it?.id ?? ''))
+  );
+  const itemsLocked = publicLockedIds.size > 0;
 
   const errCode = (publicRes.data as { error?: { code?: string } } | null)?.error?.code;
   const shouldRetryOwned =
@@ -2339,8 +2643,8 @@ async function rwaPaidCourseGet<T = Record<string, unknown>>(
 
     for (const candidate of remainingCandidates) {
       const ownedRes = await tryOwnedCandidate(candidate);
-      if (ownedRes.ok && ownedRes.data) {
-        if (!accessCtx.isFree) {
+      if (ownedRes.ok && ownedRes.data && verifyOwnedLessonsUnlocked(ownedRes.data, publicLockedIds)) {
+        if (isLessonsEndpoint) {
           recordUnlockedCourses({
             courseIds: [accessCtx.courseId],
             accountKey: candidate.accountKey
@@ -3253,6 +3557,46 @@ app.post('/api/auth/logout', async (req: Request, res: Response) => {
   return res.json({ success: true });
 });
 
+// API: Force-refresh active session access token
+app.post('/api/auth/refresh', async (req: Request, res: Response) => {
+  const rawSession = resolveSessionFromReq(req);
+  if (!rawSession) {
+    return res.status(401).json({
+      success: false,
+      status: 401,
+      reason: 'No active session found. Please sign in again.'
+    });
+  }
+
+  const prevToken = rawSession.token;
+  let refreshedSession = await ensureFreshSessionToken(rawSession, true);
+
+  if (!refreshedSession.token || refreshedSession.token === prevToken) {
+    const reauthed = await ensureAccountFromCredentials(rawSession.accountKey, true);
+    if (reauthed?.token) {
+      rawSession.token = reauthed.token;
+      rawSession.refreshToken = reauthed.refreshToken;
+      rawSession.accessTokenExpiresAt = reauthed.accessTokenExpiresAt;
+      saveUserStore();
+      refreshedSession = rawSession;
+    }
+  }
+
+  if (!refreshedSession.token) {
+    return res.status(401).json({
+      success: false,
+      status: 401,
+      reason: 'Session token expired and could not be refreshed. Please sign in again.'
+    });
+  }
+
+  return res.json({
+    success: true,
+    refreshed: refreshedSession.token !== prevToken,
+    session: toClientSession(refreshedSession)
+  });
+});
+
 // API: Sync enrolled/saved batches for authenticated session
 app.all('/api/user/sync', async (req: Request, res: Response) => {
   const rawSession = resolveSessionFromReq(req);
@@ -3280,7 +3624,7 @@ app.all('/api/user/sync', async (req: Request, res: Response) => {
     account.enrolledIds = replaceEnrolled
       ? mergeUniqueIds(incomingEnrolled)
       : mergeUniqueIds(account.enrolledIds, incomingEnrolled);
-    account.syncedBatches = mergeBatches(account.syncedBatches, incomingBatches, explicitUnlockedBatches);
+    account.syncedBatches = mergeBatches(account.syncedBatches, explicitUnlockedBatches);
     if (explicitUnlockedIds.length > 0 || explicitUnlockedBatches.length > 0) {
       account.verifiedCourseIds = mergeUniqueIds(
         account.verifiedCourseIds,
@@ -3305,8 +3649,8 @@ app.all('/api/user/sync', async (req: Request, res: Response) => {
     account.updatedAt = new Date().toISOString();
     saveUserStore();
 
-    if (incomingBatches.length > 0 || explicitUnlockedBatches.length > 0) {
-      upsertBatchesInPublicFile(mergeBatches(incomingBatches, explicitUnlockedBatches));
+    if (explicitUnlockedBatches.length > 0) {
+      upsertBatchesInPublicFile(explicitUnlockedBatches);
     }
   }
 
@@ -3416,25 +3760,39 @@ function mapRwaLessonToContentItem(
   const lessonId = String(lesson.id ?? '').trim();
   const title = String(lesson.title || 'Untitled Lecture').trim();
   const rawPdfs = Array.isArray(lesson.pdfs) ? lesson.pdfs : [];
-  const attachedPdfs = rawPdfs
+  const extractedPdfs = rawPdfs
     .map((p, idx) => {
-      if (typeof p === 'string') {
+      if (typeof p === 'string' && p.trim()) {
         return {
           id: `${lessonId}_pdf_${idx}`,
           title: `${title} - Notes${rawPdfs.length > 1 ? ` ${idx + 1}` : ''}`,
-          pdf_link: p
+          pdf_link: p.trim()
         };
       }
-      if (p && typeof p === 'object' && p.url) {
-        return {
-          id: `${lessonId}_pdf_${idx}`,
-          title: String(p.title || `${title} - Notes`),
-          pdf_link: String(p.url)
-        };
+      if (p && typeof p === 'object') {
+        const pObj = p as Record<string, unknown>;
+        const link = String(pObj.url || pObj.pdfUrl || pObj.link || pObj.fileUrl || '').trim();
+        if (link) {
+          return {
+            id: `${lessonId}_pdf_${idx}`,
+            title: String(pObj.title || `${title} - Notes`),
+            pdf_link: link
+          };
+        }
       }
       return null;
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
+
+  const persistedStream = getPersistedStreamEntry(courseId, lessonId);
+  const attachedPdfs =
+    extractedPdfs.length > 0
+      ? extractedPdfs
+      : persistedStream?.class_pdfs && persistedStream.class_pdfs.length > 0
+      ? persistedStream.class_pdfs
+      : persistedStream?.decoded_pdf_link
+      ? [{ id: `${lessonId}_pdf_0`, title: `${title} - Notes`, pdf_link: persistedStream.decoded_pdf_link }]
+      : [];
 
   const ytId = lesson.video?.provider === 'youtube' ? String(lesson.video.youtubeId || '') : '';
   const streamUrl = lesson.video?.url ? String(lesson.video.url) : '';
@@ -3443,6 +3801,15 @@ function mapRwaLessonToContentItem(
   const isUpcoming =
     String(lesson.status || '').toLowerCase() === 'processing' ||
     String(lesson.status || '').toLowerCase() === 'upcoming';
+
+  const hasAnyVideo = Boolean(ytId || streamUrl || lesson.hasVideo === true);
+  const pdfCount = Number(lesson.pdfCount ?? attachedPdfs.length ?? 0);
+  const kindLower = String(lesson.kind || '').toLowerCase();
+  const isPdfOnly =
+    !hasAnyVideo &&
+    ((lesson.hasVideo === false && (pdfCount > 0 || attachedPdfs.length > 0)) ||
+      ((kindLower === 'pdf' || kindLower === 'notes') && (pdfCount > 0 || attachedPdfs.length > 0)) ||
+      Boolean(persistedStream?.pdf_only));
 
   if (ytId || streamUrl || attachedPdfs.length > 0) {
     classMetaCache.set(`${courseId}_${lessonId}`, {
@@ -3474,9 +3841,10 @@ function mapRwaLessonToContentItem(
     }
   }
 
-  const persistedStream = getPersistedStreamEntry(courseId, lessonId);
   const locked =
-    options.forceUnlocked || Boolean(persistedStream) || Boolean(ytId || streamUrl)
+    options.forceUnlocked ||
+    Boolean(persistedStream && (persistedStream.decoded_video_link || persistedStream.decoded_pdf_link)) ||
+    Boolean(ytId || streamUrl)
       ? false
       : Boolean(lesson.locked);
 
@@ -3486,8 +3854,9 @@ function mapRwaLessonToContentItem(
     parent_id: parentId,
     Title: title,
     title,
-    material_type: 'VIDEO',
-    type: 'VIDEO',
+    material_type: isPdfOnly ? 'PDF' : 'VIDEO',
+    type: isPdfOnly ? 'PDF' : 'VIDEO',
+    has_video: !isPdfOnly,
     thumbnail: thumb,
     duration: '',
     duration_in_secs: String(lesson.durationSeconds || 0),
@@ -3902,8 +4271,11 @@ app.get('/api/course_extras', async (req: Request, res: Response) => {
         let testSeriesRes = testSeriesInitial;
 
         if (
-          (currentLive.status === 401 || prevLive.status === 401 || testSeriesRes.status === 401) &&
-          activeCand.refreshToken
+          currentLive.status === 401 ||
+          prevLive.status === 401 ||
+          testSeriesRes.status === 401 ||
+          (accessCtx.isPersistedUnlocked &&
+            (currentLive.status === 403 || prevLive.status === 403 || testSeriesRes.status === 403))
         ) {
           activeCand = await refreshCandidateToken(activeCand);
           if (activeCand.token) {
@@ -3944,7 +4316,7 @@ app.get('/api/course_extras', async (req: Request, res: Response) => {
           }
           live.push(
             mapRwaLessonToContentItem(item, rawCourseId, '-1', {
-              forceUnlocked: accessCtx.isPersistedUnlocked || currentLive.ok
+              forceUnlocked: accessCtx.isPersistedUnlocked
             })
           );
         }
@@ -3961,7 +4333,7 @@ app.get('/api/course_extras', async (req: Request, res: Response) => {
           }
           recent.push(
             mapRwaLessonToContentItem(item, rawCourseId, '-1', {
-              forceUnlocked: accessCtx.isPersistedUnlocked || prevLive.ok
+              forceUnlocked: accessCtx.isPersistedUnlocked
             })
           );
         }
@@ -4047,39 +4419,164 @@ app.get('/api/course_extras', async (req: Request, res: Response) => {
   }
 });
 
+function detectStreamTypeServer(
+  rawUrl?: string,
+  hint?: { provider?: string; format?: string; mimeType?: string; youtubeId?: string }
+): 'youtube' | 'hls' | 'mp4' | 'iframe' | 'unknown' {
+  const url = String(rawUrl || '').trim();
+  const provider = String(hint?.provider || '').toLowerCase();
+  const format = String(hint?.format || '').toLowerCase();
+  const mimeType = String(hint?.mimeType || '').toLowerCase();
+
+  if (
+    provider === 'youtube' ||
+    Boolean(hint?.youtubeId) ||
+    /youtube\.com|youtu\.be/i.test(url) ||
+    /^[a-zA-Z0-9_-]{11}$/.test(url)
+  ) {
+    return 'youtube';
+  }
+  if (
+    format === 'hls' ||
+    mimeType.includes('mpegurl') ||
+    /\.m3u8(\?|#|$)/i.test(url) ||
+    url.includes('hlsproxy')
+  ) {
+    return 'hls';
+  }
+  if (
+    format === 'mp4' ||
+    mimeType.includes('video/mp4') ||
+    mimeType.includes('video/webm') ||
+    /\.(mp4|m4v|webm|mov)(\?|#|$)/i.test(url)
+  ) {
+    return 'mp4';
+  }
+  if (/^https?:\/\//i.test(url)) {
+    return 'unknown';
+  }
+  return 'unknown';
+}
+
+function parseQualityHeight(label?: string, explicitHeight?: number): number {
+  if (typeof explicitHeight === 'number' && Number.isFinite(explicitHeight) && explicitHeight > 0) {
+    return explicitHeight;
+  }
+  const match = String(label || '').match(/(\d{3,4})\s*p?/i);
+  return match ? parseInt(match[1], 10) : 0;
+}
+
+function normalizeVideoQualities(
+  rawQualities: Array<{
+    quality?: string;
+    label?: string;
+    resolution?: string;
+    height?: number;
+    name?: string;
+    url?: string;
+    playbackUrl?: string;
+    fileUrl?: string;
+    src?: string;
+    type?: string;
+  }>,
+  fallbackUrl: string,
+  defaultType: 'youtube' | 'hls' | 'mp4' | 'iframe' | 'unknown'
+): Array<{ quality: string; url: string; height?: number; type?: string }> {
+  const byUrl = new Map<string, { quality: string; url: string; height?: number; type?: string }>();
+
+  for (const item of rawQualities) {
+    if (!item || typeof item !== 'object') continue;
+    const url = String(item.url || item.playbackUrl || item.fileUrl || item.src || '').trim();
+    if (!url) continue;
+    const rawLabel = String(
+      item.quality || item.label || item.resolution || item.name || (item.height ? `${item.height}p` : '')
+    ).trim();
+    const height = parseQualityHeight(rawLabel, item.height);
+    const label = height > 0 ? `${height}p` : rawLabel || 'Auto';
+    const detectedType = detectStreamTypeServer(url, { format: item.type }) || defaultType;
+    if (!byUrl.has(url)) {
+      byUrl.set(url, {
+        quality: label,
+        url,
+        ...(height > 0 ? { height } : {}),
+        type: detectedType === 'unknown' ? defaultType : detectedType
+      });
+    }
+  }
+
+  if (byUrl.size === 0 && fallbackUrl) {
+    const label = defaultType === 'hls' ? 'Auto (HLS)' : 'Auto';
+    byUrl.set(fallbackUrl, {
+      quality: label,
+      url: fallbackUrl,
+      type: defaultType
+    });
+  }
+
+  return Array.from(byUrl.values()).sort((a, b) => {
+    const aAuto = a.quality.toLowerCase().startsWith('auto') ? 1 : 0;
+    const bAuto = b.quality.toLowerCase().startsWith('auto') ? 1 : 0;
+    if (aAuto !== bAuto) return bAuto - aAuto;
+    return (b.height || 0) - (a.height || 0);
+  });
+}
+
 // API: Video Details & Stream URL resolution via Rojgar With Ankit (persisted access aware)
 app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Request, res: Response) => {
   const courseId = String(req.query.course_id || '').trim();
   const videoId = String(req.query.video_id || '').trim();
+  const forceRefresh = req.query.refresh === '1' || req.query.fresh === '1';
 
   if (!courseId || !videoId) {
-    return res.status(400).json({ error: 'course_id and video_id are required' });
+    return res.status(400).json({
+      success: false,
+      status: 400,
+      error: 'course_id and video_id are required',
+      reason: 'Missing course_id or video_id parameter.'
+    });
   }
 
   const rawSession = resolveSessionFromReq(req);
   const accessCtx = await resolveCourseAccessContext(courseId, rawSession);
   const accessTier = accessCtx.isPersistedUnlocked ? 'unlocked' : 'public';
   const cacheKey = `rwa_video_${courseId}_${videoId}_${accessTier}`;
-  const cached = cache.get(cacheKey);
-  if (cached && Date.now() - cached.time < VIDEO_CACHE_TTL) {
-    return res.json(cached.data);
+
+  if (!forceRefresh) {
+    const cached = cache.get(cacheKey);
+    if (cached && Date.now() - cached.time < VIDEO_CACHE_TTL) {
+      return res.json(cached.data);
+    }
   }
 
   const persistedStream = getPersistedStreamEntry(courseId, videoId);
   let meta = classMetaCache.get(`${courseId}_${videoId}`);
 
-  // Fast-path for YouTube streams or freshly cached stream records persisted on the server
-  if (persistedStream && persistedStream.decoded_video_link) {
-    const isYtStream = /^[a-zA-Z0-9_-]{11}$/.test(persistedStream.decoded_video_link);
+  // Fast-path for YouTube streams, PDF-only lessons, or freshly cached stream records persisted on the server
+  if (
+    !forceRefresh &&
+    persistedStream &&
+    (persistedStream.decoded_video_link || (persistedStream.pdf_only && persistedStream.decoded_pdf_link))
+  ) {
+    const isPdfOnly = Boolean(persistedStream.pdf_only && !persistedStream.decoded_video_link);
+    const isYtStream = !isPdfOnly && /^[a-zA-Z0-9_-]{11}$/.test(persistedStream.decoded_video_link);
     const updatedMs = persistedStream.updatedAt ? Date.parse(persistedStream.updatedAt) : 0;
-    if (isYtStream || (Number.isFinite(updatedMs) && Date.now() - updatedMs < VIDEO_CACHE_TTL)) {
+    if (isYtStream || isPdfOnly || (Number.isFinite(updatedMs) && Date.now() - updatedMs < VIDEO_CACHE_TTL)) {
+      const detectedType = isPdfOnly
+        ? 'pdf'
+        : persistedStream.video_type ||
+          detectStreamTypeServer(persistedStream.decoded_video_link, {
+            youtubeId: isYtStream ? persistedStream.decoded_video_link : undefined
+          });
       const payload = {
         success: true,
         video_id: videoId,
         course_id: courseId,
         title: persistedStream.title,
+        video_type: detectedType,
+        ...(isPdfOnly ? { pdf_only: true } : {}),
         decoded_video_link: persistedStream.decoded_video_link,
         ...(persistedStream.file_link ? { file_link: persistedStream.file_link } : {}),
+        ...(persistedStream.player_url ? { player_url: persistedStream.player_url } : {}),
         ...(persistedStream.qualities ? { qualities: persistedStream.qualities } : {}),
         decoded_pdf_link: persistedStream.decoded_pdf_link || null,
         ...(persistedStream.class_pdfs ? { class_pdfs: persistedStream.class_pdfs } : {})
@@ -4090,7 +4587,7 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
   }
 
   // Cold-cache fallback for free courses if /video_details is requested directly
-  if (!meta && courseId.startsWith('free_')) {
+  if ((!meta || forceRefresh) && courseId.startsWith('free_')) {
     const numericFreeId = courseId.slice('free_'.length);
     try {
       const liveRes = await rwaFetchJson<{ items?: RwaLessonItem[] }>(
@@ -4131,15 +4628,17 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
     } catch {}
   }
 
-  // Direct playback for free courses / cached demo videos
-  if (meta && (meta.ytUrl || meta.streamUrl)) {
+  // Direct playback for free courses / un-refreshed cached demo videos
+  if ((!forceRefresh || courseId.startsWith('free_')) && meta && (meta.ytUrl || meta.streamUrl)) {
     const ytId = extractYoutubeId(meta.ytUrl || meta.streamUrl);
+    const detectedType = ytId ? 'youtube' : detectStreamTypeServer(meta.streamUrl);
     const payload = ytId
       ? {
           success: true,
           video_id: videoId,
           course_id: courseId,
           title: meta.title,
+          video_type: 'youtube' as const,
           decoded_video_link: ytId,
           decoded_pdf_link: meta.pdfs[0]?.pdf_link || null,
           ...(meta.pdfs.length > 0 ? { class_pdfs: meta.pdfs } : {})
@@ -4149,9 +4648,10 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
           video_id: videoId,
           course_id: courseId,
           title: meta.title,
+          video_type: detectedType,
           decoded_video_link: meta.streamUrl,
           file_link: meta.streamUrl,
-          qualities: [{ quality: 'Auto', url: meta.streamUrl }],
+          qualities: normalizeVideoQualities([], meta.streamUrl, detectedType),
           decoded_pdf_link: meta.pdfs[0]?.pdf_link || null,
           ...(meta.pdfs.length > 0 ? { class_pdfs: meta.pdfs } : {})
         };
@@ -4159,6 +4659,7 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
       courseId,
       videoId,
       title: meta.title,
+      video_type: payload.video_type,
       decoded_video_link: payload.decoded_video_link,
       file_link: 'file_link' in payload ? payload.file_link : undefined,
       qualities: 'qualities' in payload ? payload.qualities : undefined,
@@ -4171,17 +4672,36 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
     return res.json(payload);
   }
 
+  type RwaVideoQualityItem = {
+    quality?: string;
+    label?: string;
+    resolution?: string;
+    height?: number;
+    name?: string;
+    url?: string;
+    playbackUrl?: string;
+    fileUrl?: string;
+    src?: string;
+    type?: string;
+  };
+
   type RwaVideoAccessResponse = {
     title?: string;
     thumbnailUrl?: string;
     videoStatus?: string;
+    playerUrl?: string;
+    player_url?: string;
     video?: {
       provider?: string;
       youtubeId?: string;
       url?: string;
       hlsUrl?: string;
       playbackUrl?: string;
-      qualities?: Array<{ quality?: string; label?: string; url?: string }>;
+      mp4Url?: string;
+      format?: string;
+      mimeType?: string;
+      qualities?: RwaVideoQualityItem[];
+      sources?: RwaVideoQualityItem[];
     };
     pdfs?: Array<{ title?: string; url?: string } | string>;
     error?: { code?: string; message?: string };
@@ -4212,9 +4732,18 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
         }
       }
 
-      if (accessRes.status === 401 && currentCand?.refreshToken) {
-        currentCand = await refreshCandidateToken(currentCand);
-        if (currentCand.token) {
+      const tokenExpiredMsg = extractRwaErrorMessage(accessRes.data, '');
+      const errCodeMsg = (accessRes.data as { error?: { code?: string } } | null)?.error?.code || '';
+      const isTokenExpired =
+        accessRes.status === 401 ||
+        (accessRes.status === 403 &&
+          (/token|expired|jwt|unauthoriz|session/i.test(tokenExpiredMsg) ||
+            (accessCtx.isPersistedUnlocked && errCodeMsg !== 'NOT_ENTITLED')));
+
+      if (isTokenExpired && currentCand) {
+        const refreshed = await refreshCandidateToken(currentCand);
+        if (refreshed.token && refreshed.token !== currentCand.token) {
+          currentCand = refreshed;
           accessRes = await rwaFetchJson<RwaVideoAccessResponse>(primaryEndpoint, {
             token: currentCand.token,
             deviceId: currentCand.deviceId
@@ -4235,7 +4764,7 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
     };
 
     const allCandidates = [...accessCtx.candidates, ...accessCtx.fallbackCandidates];
-    let accessRes: { ok: boolean; status: number; data: RwaVideoAccessResponse | null } = {
+    let accessRes: { ok: boolean; status: number; data: RwaVideoAccessResponse | null; errorReason?: string } = {
       ok: false,
       status: 401,
       data: null
@@ -4249,7 +4778,6 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
         winningCandidate = attempt.usedCand;
         break;
       }
-      // If upstream confirms it's strictly forbidden for non-owners and there are more candidates, keep trying
     }
 
     // If no authenticated candidates existed or succeeded, try anonymous access once (for public preview/demo lessons)
@@ -4263,15 +4791,17 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
     }
 
     if (!accessRes.ok || !accessRes.data) {
-      // Fall back to persisted server stream cache if upstream/token failed after logout
-      if (persistedStream && persistedStream.decoded_video_link) {
+      // Fall back to persisted server stream cache ONLY if not explicitly requesting a fresh URL
+      if (!forceRefresh && persistedStream && persistedStream.decoded_video_link) {
         const fallbackPayload = {
           success: true,
           video_id: videoId,
           course_id: courseId,
           title: persistedStream.title,
+          video_type: persistedStream.video_type || detectStreamTypeServer(persistedStream.decoded_video_link),
           decoded_video_link: persistedStream.decoded_video_link,
           ...(persistedStream.file_link ? { file_link: persistedStream.file_link } : {}),
+          ...(persistedStream.player_url ? { player_url: persistedStream.player_url } : {}),
           ...(persistedStream.qualities ? { qualities: persistedStream.qualities } : {}),
           decoded_pdf_link: persistedStream.decoded_pdf_link || null,
           ...(persistedStream.class_pdfs ? { class_pdfs: persistedStream.class_pdfs } : {})
@@ -4280,31 +4810,47 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
         return res.json(fallbackPayload);
       }
 
-      if (accessRes.status === 401) {
-        return res.status(401).json({
-          success: false,
-          error: 'Please sign in with your Rojgar With Ankit account to watch this lecture.'
-        });
-      }
-      if (accessRes.status === 403) {
-        return res.status(403).json({
-          success: false,
-          error: 'This lecture is locked. Enroll or purchase this batch on Rojgar With Ankit to unlock it.'
-        });
-      }
-      throw new Error(extractRwaErrorMessage(accessRes.data, `Upstream returned ${accessRes.status}`));
-    }
+      const upstreamStatus = accessRes.status || 502;
+      const upstreamReason = extractRwaErrorMessage(
+        accessRes.data,
+        accessRes.errorReason || `Upstream API returned HTTP ${upstreamStatus}`
+      );
+      const errCode = accessRes.data?.error?.code;
 
-    if (winningCandidate && !courseId.startsWith('free_')) {
-      recordUnlockedCourses({
-        courseIds: [courseId],
-        accountKey: winningCandidate.accountKey,
-        persist: false
+      if (upstreamStatus === 401) {
+        return res.status(200).json({
+          success: false,
+          status: 401,
+          upstreamStatus,
+          code: errCode || 'UNAUTHORIZED',
+          reason: upstreamReason || 'Please sign in with your Rojgar With Ankit account to watch this lecture.',
+          error: `HTTP 401: ${upstreamReason || 'Please sign in with your Rojgar With Ankit account to watch this lecture.'}`
+        });
+      }
+      if (upstreamStatus === 403) {
+        return res.status(200).json({
+          success: false,
+          status: 403,
+          upstreamStatus,
+          code: errCode || 'FORBIDDEN',
+          reason: upstreamReason || 'This lecture is locked. Enroll or purchase this batch on Rojgar With Ankit to unlock it.',
+          error: `HTTP 403: ${upstreamReason || 'This lecture is locked. Enroll or purchase this batch on Rojgar With Ankit to unlock it.'}`
+        });
+      }
+      const httpStatus = upstreamStatus >= 400 && upstreamStatus < 600 ? upstreamStatus : 502;
+      return res.status(200).json({
+        success: false,
+        status: httpStatus,
+        upstreamStatus,
+        code: errCode || 'UPSTREAM_ERROR',
+        reason: upstreamReason,
+        error: `HTTP ${httpStatus}: ${upstreamReason}`
       });
     }
 
     const data = accessRes.data;
     const title = data.title || meta?.title || 'Rojgar With Ankit Lecture';
+    const playerUrl = String(data.playerUrl || data.player_url || '').trim() || undefined;
     const resolvedPdfs: Array<{ id: string; title: string; pdf_link: string }> = Array.isArray(data.pdfs)
       ? data.pdfs
           .map((p, idx) => {
@@ -4315,17 +4861,31 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
                 pdf_link: p.trim()
               };
             }
-            if (p && typeof p === 'object' && p.url) {
-              return {
-                id: `${videoId}_pdf_${idx}`,
-                title: String(p.title || `${title} - Notes`),
-                pdf_link: String(p.url)
-              };
+            if (p && typeof p === 'object') {
+              const pObj = p as Record<string, unknown>;
+              const link = String(pObj.url || pObj.pdfUrl || pObj.link || pObj.fileUrl || '').trim();
+              if (link) {
+                return {
+                  id: `${videoId}_pdf_${idx}`,
+                  title: String(pObj.title || `${title} - Notes`),
+                  pdf_link: link
+                };
+              }
             }
             return null;
           })
           .filter((x): x is { id: string; title: string; pdf_link: string } => x !== null)
       : meta?.pdfs || [];
+
+    const dataObj = data as Record<string, unknown>;
+    const topLevelPdf = String(dataObj.pdfUrl || dataObj.pdf_url || dataObj.firstPdfUrl || '').trim();
+    if (resolvedPdfs.length === 0 && topLevelPdf) {
+      resolvedPdfs.push({
+        id: `${videoId}_pdf_0`,
+        title: `${title} - Notes`,
+        pdf_link: topLevelPdf
+      });
+    }
 
     const firstPdf = resolvedPdfs[0]?.pdf_link || meta?.pdfs[0]?.pdf_link || null;
 
@@ -4335,7 +4895,9 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
         video_id: videoId,
         course_id: courseId,
         title,
+        video_type: 'youtube' as const,
         decoded_video_link: data.video.youtubeId,
+        ...(playerUrl ? { player_url: playerUrl } : {}),
         decoded_pdf_link: firstPdf,
         ...(resolvedPdfs.length > 0 ? { class_pdfs: resolvedPdfs } : {})
       };
@@ -4343,7 +4905,9 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
         courseId,
         videoId,
         title,
+        video_type: 'youtube',
         decoded_video_link: data.video.youtubeId,
+        ...(playerUrl ? { player_url: playerUrl } : {}),
         decoded_pdf_link: firstPdf,
         class_pdfs: resolvedPdfs,
         updatedAt: new Date().toISOString()
@@ -4352,19 +4916,62 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
       return res.json(payload);
     }
 
+    const rawQualityEntries = [
+      ...(Array.isArray(data.video?.qualities) ? data.video.qualities : []),
+      ...(Array.isArray(data.video?.sources) ? data.video.sources : [])
+    ];
     const rawStreamUrl = String(
-      data.video?.url || data.video?.hlsUrl || data.video?.playbackUrl || ''
+      data.video?.hlsUrl ||
+        data.video?.url ||
+        data.video?.mp4Url ||
+        data.video?.playbackUrl ||
+        rawQualityEntries[0]?.url ||
+        rawQualityEntries[0]?.playbackUrl ||
+        rawQualityEntries[0]?.fileUrl ||
+        ''
     ).trim();
 
-    if (!rawStreamUrl) {
-      if (persistedStream && persistedStream.decoded_video_link) {
+    if (!rawStreamUrl && !playerUrl) {
+      if (resolvedPdfs.length > 0 && firstPdf) {
+        const pdfOnlyPayload = {
+          success: true,
+          video_id: videoId,
+          course_id: courseId,
+          title,
+          video_type: 'pdf' as const,
+          pdf_only: true,
+          decoded_video_link: '',
+          decoded_pdf_link: firstPdf,
+          class_pdfs: resolvedPdfs
+        };
+        persistStreamEntry({
+          courseId,
+          videoId,
+          title,
+          video_type: 'pdf',
+          pdf_only: true,
+          decoded_video_link: '',
+          decoded_pdf_link: firstPdf,
+          class_pdfs: resolvedPdfs,
+          updatedAt: new Date().toISOString()
+        });
+        cache.set(cacheKey, { time: Date.now(), data: pdfOnlyPayload });
+        return res.json(pdfOnlyPayload);
+      }
+
+      if (!forceRefresh && persistedStream && (persistedStream.decoded_video_link || (persistedStream.pdf_only && persistedStream.decoded_pdf_link))) {
         const fallbackPayload = {
           success: true,
           video_id: videoId,
           course_id: courseId,
           title: persistedStream.title,
+          video_type: persistedStream.pdf_only
+            ? 'pdf'
+            : persistedStream.video_type || detectStreamTypeServer(persistedStream.decoded_video_link),
+          ...(persistedStream.pdf_only ? { pdf_only: true } : {}),
           decoded_video_link: persistedStream.decoded_video_link,
           ...(persistedStream.file_link ? { file_link: persistedStream.file_link } : {}),
+          ...(persistedStream.player_url ? { player_url: persistedStream.player_url } : {}),
           ...(persistedStream.qualities ? { qualities: persistedStream.qualities } : {}),
           decoded_pdf_link: persistedStream.decoded_pdf_link || firstPdf,
           ...(persistedStream.class_pdfs ? { class_pdfs: persistedStream.class_pdfs } : {})
@@ -4372,21 +4979,30 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
         cache.set(cacheKey, { time: Date.now(), data: fallbackPayload });
         return res.json(fallbackPayload);
       }
-      return res.status(404).json({
+      const reason =
+        data.videoStatus === 'processing'
+          ? 'This video is currently processing on Rojgar With Ankit. Please check again shortly.'
+          : 'Video stream URL is not available for this lesson.';
+      return res.status(200).json({
         success: false,
-        error:
-          data.videoStatus === 'processing'
-            ? 'This video is currently processing on Rojgar With Ankit. Please check again shortly.'
-            : 'Video stream URL is not available for this lesson.'
+        status: 404,
+        code: data.videoStatus === 'processing' ? 'VIDEO_PROCESSING' : 'STREAM_NOT_FOUND',
+        reason,
+        error: `HTTP 404: ${reason}`
       });
     }
 
     const ytId = /youtube\.com|youtu\.be/i.test(rawStreamUrl) ? extractYoutubeId(rawStreamUrl) : '';
-    const qualities = Array.isArray(data.video?.qualities) && data.video.qualities.length > 0
-      ? data.video.qualities
-          .filter((q) => q.url)
-          .map((q) => ({ quality: q.quality || q.label || 'Auto', url: q.url! }))
-      : [{ quality: 'Auto (HLS)', url: rawStreamUrl }];
+    const detectedType = ytId
+      ? 'youtube'
+      : rawStreamUrl
+      ? detectStreamTypeServer(rawStreamUrl, {
+          provider: data.video?.provider,
+          format: data.video?.format,
+          mimeType: data.video?.mimeType
+        })
+      : 'iframe';
+    const qualities = normalizeVideoQualities(rawQualityEntries, rawStreamUrl, detectedType);
 
     const payload = ytId
       ? {
@@ -4394,7 +5010,9 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
           video_id: videoId,
           course_id: courseId,
           title,
+          video_type: 'youtube' as const,
           decoded_video_link: ytId,
+          ...(playerUrl ? { player_url: playerUrl } : {}),
           decoded_pdf_link: firstPdf,
           ...(resolvedPdfs.length > 0 ? { class_pdfs: resolvedPdfs } : {})
         }
@@ -4403,8 +5021,10 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
           video_id: videoId,
           course_id: courseId,
           title,
+          video_type: detectedType,
           decoded_video_link: rawStreamUrl,
           file_link: rawStreamUrl,
+          ...(playerUrl ? { player_url: playerUrl } : {}),
           qualities,
           decoded_pdf_link: firstPdf,
           ...(resolvedPdfs.length > 0 ? { class_pdfs: resolvedPdfs } : {})
@@ -4414,8 +5034,10 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
       courseId,
       videoId,
       title,
+      video_type: payload.video_type,
       decoded_video_link: ytId || rawStreamUrl,
       ...(!ytId ? { file_link: rawStreamUrl, qualities } : {}),
+      ...(playerUrl ? { player_url: playerUrl } : {}),
       decoded_pdf_link: firstPdf,
       class_pdfs: resolvedPdfs,
       updatedAt: new Date().toISOString()
@@ -4425,20 +5047,28 @@ app.get(['/api/video_details', '/get/fetchVideoDetailsById'], async (req: Reques
   } catch (err: unknown) {
     const error = err as Error;
     console.error('Error in RWA video_details:', error.message);
-    if (persistedStream && persistedStream.decoded_video_link) {
+    if (!forceRefresh && persistedStream && persistedStream.decoded_video_link) {
       return res.json({
         success: true,
         video_id: videoId,
         course_id: courseId,
         title: persistedStream.title,
+        video_type: persistedStream.video_type || detectStreamTypeServer(persistedStream.decoded_video_link),
         decoded_video_link: persistedStream.decoded_video_link,
         ...(persistedStream.file_link ? { file_link: persistedStream.file_link } : {}),
+        ...(persistedStream.player_url ? { player_url: persistedStream.player_url } : {}),
         ...(persistedStream.qualities ? { qualities: persistedStream.qualities } : {}),
         decoded_pdf_link: persistedStream.decoded_pdf_link || null,
         ...(persistedStream.class_pdfs ? { class_pdfs: persistedStream.class_pdfs } : {})
       });
     }
-    return res.status(500).json({ success: false, error: error.message });
+    return res.status(200).json({
+      success: false,
+      status: 502,
+      code: 'SERVER_FETCH_ERROR',
+      reason: error.message,
+      error: `HTTP 502: ${error.message}`
+    });
   }
 });
 
@@ -4488,10 +5118,13 @@ app.get(['/api/pdf_proxy', '/pdf'], async (req: Request, res: Response) => {
   try {
     const response = await safeProxyFetch(rawUrl, {
       'User-Agent': RWA_DEFAULT_HEADERS['User-Agent'],
-      Referer: `${RWA_SITE_BASE}/`
+      Referer: `${RWA_SITE_BASE}/`,
+      Origin: RWA_SITE_BASE,
+      Accept: 'application/pdf,application/octet-stream,*/*;q=0.8'
     });
 
     if (!response.ok) {
+      console.warn(`PDF proxy upstream HTTP ${response.status} for ${rawUrl}`);
       return res.status(response.status).send(`Failed to fetch PDF: ${response.statusText}`);
     }
 
@@ -4510,8 +5143,41 @@ app.get(['/api/pdf_proxy', '/pdf'], async (req: Request, res: Response) => {
   }
 });
 
-// API: Video & HLS Segment Proxy (SSRF-validated)
-app.get(['/video', '/api/video_proxy'], async (req: Request, res: Response) => {
+function rewriteHlsPlaylist(bodyText: string, baseUrl: string): string {
+  return bodyText
+    .split(/\r?\n/)
+    .map((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) return line;
+      if (trimmed.startsWith('#')) {
+        // Rewrite URI="..." attributes inside #EXT-X-KEY, #EXT-X-MAP, #EXT-X-MEDIA, #EXT-X-I-FRAME-STREAM-INF
+        return line.replace(/URI="([^"]+)"/gi, (_match, uriVal: string) => {
+          if (!uriVal || uriVal.startsWith('/video?')) return `URI="${uriVal}"`;
+          try {
+            const absUrl = new URL(uriVal, baseUrl).toString();
+            return `URI="/video?url=${encodeURIComponent(absUrl)}"`;
+          } catch {
+            return `URI="${uriVal}"`;
+          }
+        });
+      }
+      if (trimmed.startsWith('/video?')) return line;
+      try {
+        const absUrl = new URL(trimmed, baseUrl).toString();
+        return `/video?url=${encodeURIComponent(absUrl)}`;
+      } catch {
+        return line;
+      }
+    })
+    .join('\n');
+}
+
+// API: Video, MP4 Range & HLS Segment Proxy (SSRF-validated, GET + HEAD, streaming)
+app.all(['/video', '/api/video_proxy'], async (req: Request, res: Response) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return res.status(405).send('Method not allowed');
+  }
+
   const rawUrl = String(req.query.url || '').trim();
   if (!isSafeRemoteUrl(rawUrl)) {
     return res.status(400).send('Invalid url parameter');
@@ -4520,56 +5186,127 @@ app.get(['/video', '/api/video_proxy'], async (req: Request, res: Response) => {
   try {
     const clientHeaders: Record<string, string> = {
       'User-Agent': (req.headers['user-agent'] as string) || RWA_DEFAULT_HEADERS['User-Agent'],
-      Referer: `${RWA_SITE_BASE}/`
+      Referer: `${RWA_SITE_BASE}/`,
+      Origin: RWA_SITE_BASE,
+      Accept: '*/*'
     };
     if (req.headers.range) {
       clientHeaders.Range = req.headers.range as string;
     }
-
-    const response = await safeProxyFetch(rawUrl, clientHeaders);
-    if (!response.ok) {
-      return res.status(response.status).send('Video stream error');
+    if (req.headers['if-range']) {
+      clientHeaders['If-Range'] = req.headers['if-range'] as string;
     }
 
-    const ct = response.headers.get('content-type') || '';
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Range');
+    const { response, finalUrl } = await safeProxyFetchDetailed(rawUrl, clientHeaders, {
+      method: req.method,
+      timeoutMs: 30000
+    });
 
-    const isPlaylist = ct.includes('mpegurl') || rawUrl.includes('.m3u8');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader(
+      'Access-Control-Allow-Headers',
+      'Origin, X-Requested-With, Content-Type, Accept, Range, If-Range'
+    );
+    res.setHeader(
+      'Access-Control-Expose-Headers',
+      'Content-Length, Content-Range, Accept-Ranges, Content-Type, X-Video-Type'
+    );
+
+    if (!response.ok) {
+      const errText = req.method === 'HEAD' ? '' : await response.text().catch(() => '');
+      const reason = errText.slice(0, 200) || response.statusText || 'Video stream error';
+      console.error(`Video proxy upstream HTTP ${response.status} for ${rawUrl}: ${reason}`);
+      return res.status(response.status).send(`HTTP ${response.status}: ${reason}`);
+    }
+
+    const ct = (response.headers.get('content-type') || '').toLowerCase();
+    const isPlaylist =
+      ct.includes('mpegurl') ||
+      ct.includes('m3u') ||
+      /\.m3u8(\?|#|$)/i.test(finalUrl) ||
+      /\.m3u8(\?|#|$)/i.test(rawUrl);
+
+    if (req.method === 'HEAD') {
+      const detectedProxyType = isPlaylist
+        ? 'hls'
+        : ct.includes('mp4') || /\.mp4(\?|#|$)/i.test(finalUrl)
+        ? 'mp4'
+        : 'unknown';
+      res.setHeader(
+        'Content-Type',
+        isPlaylist ? 'application/vnd.apple.mpegurl' : ct || 'application/octet-stream'
+      );
+      res.setHeader('Accept-Ranges', response.headers.get('accept-ranges') || 'bytes');
+      res.setHeader('X-Video-Type', detectedProxyType);
+      const cl = response.headers.get('content-length');
+      if (cl) res.setHeader('Content-Length', cl);
+      return res.status(response.status).end();
+    }
+
     if (isPlaylist) {
       res.setHeader('Content-Type', 'application/vnd.apple.mpegurl');
-      let bodyText = await response.text();
-      bodyText = bodyText
-        .split(/\r?\n/)
-        .map((line) => {
-          const trimmed = line.trim();
-          if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('/video?')) {
-            return line;
-          }
-          try {
-            const absUrl = new URL(trimmed, rawUrl).toString();
-            return `/video?url=${encodeURIComponent(absUrl)}`;
-          } catch {
-            return line;
-          }
-        })
-        .join('\n');
-      return res.send(bodyText);
+      res.setHeader('X-Video-Type', 'hls');
+      res.setHeader('Cache-Control', 'no-cache');
+      const bodyText = await response.text();
+      return res.send(rewriteHlsPlaylist(bodyText, finalUrl || rawUrl));
     }
 
-    res.setHeader('Content-Type', ct || 'video/mp2t');
-    if (response.headers.get('content-range')) {
-      res.setHeader('Content-Range', response.headers.get('content-range')!);
+    const fallbackCt = /\.mp4(\?|#|$)/i.test(finalUrl)
+      ? 'video/mp4'
+      : /\.webm(\?|#|$)/i.test(finalUrl)
+      ? 'video/webm'
+      : 'video/mp2t';
+    res.setHeader('Content-Type', ct || fallbackCt);
+    res.setHeader('Accept-Ranges', response.headers.get('accept-ranges') || 'bytes');
+    res.setHeader('X-Video-Type', ct.includes('mp4') || /\.mp4(\?|#|$)/i.test(finalUrl) ? 'mp4' : 'stream');
+
+    const contentRange = response.headers.get('content-range');
+    const contentLength = response.headers.get('content-length');
+    const etag = response.headers.get('etag');
+    const cacheControl = response.headers.get('cache-control');
+
+    if (contentRange) {
+      res.setHeader('Content-Range', contentRange);
       res.status(206);
+    } else {
+      res.status(response.status);
+    }
+    if (contentLength) {
+      res.setHeader('Content-Length', contentLength);
+    }
+    if (etag) {
+      res.setHeader('ETag', etag);
+    }
+    if (cacheControl) {
+      res.setHeader('Cache-Control', cacheControl);
     }
 
-    const buffer = Buffer.from(await response.arrayBuffer());
-    res.setHeader('Content-Length', buffer.length.toString());
-    return res.end(buffer);
+    if (!response.body) {
+      return res.end();
+    }
+
+    const nodeStream = Readable.fromWeb(response.body as unknown as WebReadableStream);
+    req.on('close', () => {
+      if (!nodeStream.destroyed) {
+        nodeStream.destroy();
+      }
+    });
+    nodeStream.on('error', (streamErr) => {
+      console.error('Stream pipe error in video proxy:', streamErr.message);
+      if (!res.headersSent) {
+        res.status(502).end('Stream interrupted');
+      } else {
+        res.end();
+      }
+    });
+    return nodeStream.pipe(res);
   } catch (err: unknown) {
     const error = err as Error;
     console.error('Error in video proxy:', error.message);
-    return res.status(500).send('Stream proxy failure');
+    if (!res.headersSent) {
+      return res.status(502).send(`HTTP 502: Stream proxy failure — ${error.message}`);
+    }
+    return res.end();
   }
 });
 
@@ -4596,20 +5333,21 @@ app.get('/mpd', async (req: Request, res: Response) => {
 
 async function startServer() {
   const isDev = process.env.NODE_ENV !== 'production';
+  const distPath = path.join(__dirname, 'dist');
+  const hasBuiltDist = fs.existsSync(path.join(distPath, 'index.html'));
 
-  if (isDev) {
+  if (!isDev && hasBuiltDist) {
+    app.use(express.static(distPath));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa'
     });
     app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
