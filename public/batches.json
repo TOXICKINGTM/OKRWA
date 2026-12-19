@@ -106,6 +106,10 @@
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/c1c781d7d256ce51e45d-519/fbe2e2bb56b9decd4519ef98.jpeg",
       "slug": "iit-jee-2027-foundation-532",
       "category": "IIT JEE RWA",
+      "tags": [
+        "IIT JEE RWA",
+        "RWA TUITION CLASSES"
+      ],
       "tag": "₹1999",
       "access": "paid",
       "priceLabel": "₹1999",
@@ -127,22 +131,6 @@
       "priceLabel": "Free",
       "validityLabel": "VALID FOR 24 MONTHS",
       "summary": "CUET UG 2026 – प्रवेश 3.0 बैच CUET UG 2026 के लिए “प्रवेश 3.0 बैच” तैयार है, छात्रों को CUET UG के लिए comprehensive preparation देगा। इस बैच में आपको मिलेगी complete study plan , live classes , doubt clearing sessions , और personalized men…"
-    },
-    {
-      "id": "1892",
-      "title": "सामर्थ बैच ( UPSC Prelims CSE 2027-28 )",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/cda9b276ddbd9f37bd4abd64/cb24ca31bfcc3543832779c9.jpg",
-      "slug": "upsc-prelims-cse-2027-28-815",
-      "category": "IAS RWA",
-      "tags": [
-        "IAS RWA"
-      ],
-      "tag": "₹1",
-      "access": "paid",
-      "priceLabel": "₹1",
-      "validityLabel": "VALID FOR 6 MONTHS",
-      "summary": "SAMARTH PRELIMS BATCH 2027–28 UPSC CSE Preparation FREE ON YOUTUBE UPSC CSE 2027 aur 2028 aspirants ke liye aa raha hai SAMARTH PRELIMS BATCH – ek structured initiative to build a strong foundation for UPSC Prelims! Ab apni preparation ko d…",
-      "hasDemo": false
     },
     {
       "id": "2076",
@@ -3635,6 +3623,22 @@
       "validityLabel": "VALID FOR 30 MONTHS",
       "summary": "बिहार SSC 2023 ( संकल्प बैच )",
       "hasDemo": true
+    },
+    {
+      "id": "1892",
+      "title": "सामर्थ बैच ( UPSC Prelims CSE 2027-28 )",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/cda9b276ddbd9f37bd4abd64/cb24ca31bfcc3543832779c9.jpg",
+      "slug": "upsc-prelims-cse-2027-28-815",
+      "category": "IAS RWA",
+      "tags": [
+        "IAS RWA"
+      ],
+      "tag": "₹1",
+      "access": "paid",
+      "priceLabel": "₹1",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "SAMARTH PRELIMS BATCH 2027–28 UPSC CSE Preparation FREE ON YOUTUBE UPSC CSE 2027 aur 2028 aspirants ke liye aa raha hai SAMARTH PRELIMS BATCH – ek structured initiative to build a strong foundation for UPSC Prelims! Ab apni preparation ko d…",
+      "hasDemo": false
     },
     {
       "id": "2017",
