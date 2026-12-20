@@ -27,10 +27,9 @@
     "519": {
       "courseId": "519",
       "unlockedAt": "2026-12-11T16:36:06.746Z",
-      "updatedAt": "2026-12-19T20:24:42.292Z",
+      "updatedAt": "2026-12-11T16:42:37.287Z",
       "accountKeys": [
-        "uid:1079820",
-        "uid:1185717"
+        "uid:1079820"
       ],
       "batch": {
         "id": "519",
@@ -52,7 +51,7 @@
     "720": {
       "courseId": "720",
       "unlockedAt": "2026-12-11T15:51:27.137Z",
-      "updatedAt": "2026-12-19T20:41:40.894Z",
+      "updatedAt": "2026-12-11T16:42:37.287Z",
       "accountKeys": [
         "uid:1185717",
         "uid:1079820"
@@ -78,7 +77,7 @@
     "721": {
       "courseId": "721",
       "unlockedAt": "2026-12-11T15:51:27.137Z",
-      "updatedAt": "2026-12-19T20:41:40.894Z",
+      "updatedAt": "2026-12-11T16:42:37.287Z",
       "accountKeys": [
         "uid:1185717",
         "uid:1079820"
@@ -104,7 +103,7 @@
     "722": {
       "courseId": "722",
       "unlockedAt": "2026-12-11T15:51:27.137Z",
-      "updatedAt": "2026-12-19T20:41:40.894Z",
+      "updatedAt": "2026-12-11T16:42:37.287Z",
       "accountKeys": [
         "uid:1185717",
         "uid:1079820"
@@ -130,7 +129,7 @@
     "723": {
       "courseId": "723",
       "unlockedAt": "2026-12-11T15:51:27.137Z",
-      "updatedAt": "2026-12-19T20:41:40.894Z",
+      "updatedAt": "2026-12-11T16:42:37.287Z",
       "accountKeys": [
         "uid:1185717",
         "uid:1079820"
@@ -156,7 +155,7 @@
     "735": {
       "courseId": "735",
       "unlockedAt": "2026-12-11T15:51:27.137Z",
-      "updatedAt": "2026-12-19T20:41:40.894Z",
+      "updatedAt": "2026-12-11T16:42:37.287Z",
       "accountKeys": [
         "uid:1185717",
         "uid:1079820"
@@ -181,7 +180,7 @@
     "736": {
       "courseId": "736",
       "unlockedAt": "2026-12-11T15:51:27.137Z",
-      "updatedAt": "2026-12-19T20:41:40.894Z",
+      "updatedAt": "2026-12-11T16:42:37.287Z",
       "accountKeys": [
         "uid:1185717",
         "uid:1079820"
@@ -1771,7 +1770,7 @@
       "courseId": "721",
       "parentId": "-1",
       "unlocked": true,
-      "updatedAt": "2026-12-19T20:41:55.366Z",
+      "updatedAt": "2026-12-11T16:38:51.932Z",
       "items": [
         {
           "id": "__DEMO__:721",
@@ -1838,7 +1837,7 @@
       "courseId": "721",
       "parentId": "__SUB__:721:40",
       "unlocked": true,
-      "updatedAt": "2026-12-19T20:41:55.536Z",
+      "updatedAt": "2026-12-11T16:38:52.464Z",
       "items": [
         {
           "id": "__CHAP__:721:40:4760",
@@ -1857,7 +1856,7 @@
       "courseId": "721",
       "parentId": "__CHAP__:721:40:4760",
       "unlocked": true,
-      "updatedAt": "2026-12-19T20:42:05.276Z",
+      "updatedAt": "2026-12-11T16:38:53.165Z",
       "items": [
         {
           "id": "158570",
@@ -1867,19 +1866,12 @@
           "title": "Class 9 Maths | Half Yearly Exam 2026 | Paper Decoded + Important Questions | Class 9 maths One Shot",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F365ccb697f32daca708f-176985%2F73a53b59befa1581fab694af.jpg",
           "duration": "",
           "duration_in_secs": "9196",
           "event_date": "",
-          "pdf_link": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/pdfs/e904e98ed0c9c891083698d8/a9c342fb379912a0ee56261a.pdf",
-          "class_pdfs": [
-            {
-              "id": "158570_pdf_0",
-              "title": "Class 9 Maths | Half Yearly Exam 2026 | Paper Decoded + Important Questions | Class 9 maths One Shot",
-              "pdf_link": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/pdfs/e904e98ed0c9c891083698d8/a9c342fb379912a0ee56261a.pdf"
-            }
-          ],
+          "pdf_link": "",
+          "class_pdfs": [],
           "live_status": 0,
           "locked": false,
           "files_count": 1
@@ -1892,7 +1884,6 @@
           "title": "Class 9 Maths | Prepositions & Their Conversion | Class 9th Maths (Ganita Manjari) | NCERT Express",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F6ab8f8f9949517a31776-269845%2Fc0357c772d1af75f4c36a61c.jpg",
           "duration": "",
           "duration_in_secs": "3397",
@@ -1911,7 +1902,6 @@
           "title": "Class 9 Maths | Prepositions & Their Conversion | Class 9th Maths (Ganita Manjari) | NCERT Express",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F5d4243b075fbe50d050f-269848%2F7c65e85d9b81c36f7a7c9f6c.jpg",
           "duration": "",
           "duration_in_secs": "3719",
@@ -1930,7 +1920,6 @@
           "title": "Class 9 Maths | How Quantities Combine | Class 9th Maths (Ganita Manjari) | NCERT Express Class - 04",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F519585407aa207e8f50b-277384%2F38a1a814222149a56bd54e59.jpg",
           "duration": "",
           "duration_in_secs": "3193",
@@ -1949,7 +1938,6 @@
           "title": "Class 9 Maths | How Quantities Combine | Class 9th Maths (Ganita Manjari) | NCERT Express Class - 05",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2Fe4ba2efe4e368989117a-277387%2F949b23b6e6434e72811d7ff2.jpg",
           "duration": "",
           "duration_in_secs": "3149",
@@ -1968,7 +1956,6 @@
           "title": "Class 9 Maths | Prepositions & Their Conversion | Class 9th Maths (Ganita Manjari) | NCERT Express",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2Fddc987c893427503173b-277391%2Fe3715490f3b7798473629c33.jpg",
           "duration": "",
           "duration_in_secs": "3305",
@@ -1987,7 +1974,6 @@
           "title": "Class 9 Maths | The World of Algorithms | Class 9th Maths (Ganita Manjari) | NCERT Express Class -06",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F0316a9a099c082876938-282582%2F19dff456a545ebd8c0523db1.jpg",
           "duration": "",
           "duration_in_secs": "2824",
@@ -2006,7 +1992,6 @@
           "title": "Class 9 Maths | The World of Algorithms | Class 9th Maths (Ganita Manjari) | NCERT Express Class -06",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2Fa01b7fa53cf52f1db7de-285896%2F92f954cd045cf4cd5301a648.jpg",
           "duration": "",
           "duration_in_secs": "2407",
@@ -2025,7 +2010,6 @@
           "title": "Class 9 Maths | The World of Algorithms | Class 9th Maths (Ganita Manjari) | NCERT Express Class -06",
           "material_type": "VIDEO",
           "type": "VIDEO",
-          "has_video": true,
           "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F74fd9280ee63d792d26937d3%2F20657e85e198a49b00c6158b.jpg",
           "duration": "",
           "duration_in_secs": "3107",
@@ -5579,496 +5563,6 @@
           "files_count": 2
         }
       ]
-    },
-    "1927::-1": {
-      "courseId": "1927",
-      "parentId": "-1",
-      "unlocked": false,
-      "updatedAt": "2026-12-19T20:25:01.637Z",
-      "items": [
-        {
-          "id": "__DEMO__:1927",
-          "course_id": "1927",
-          "parent_id": "-1",
-          "Title": "Demo Classes (Free Preview)",
-          "title": "Demo Classes (Free Preview)",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 15,
-          "files_count": 0
-        },
-        {
-          "id": "__SUB__:1927:368",
-          "course_id": "1927",
-          "parent_id": "-1",
-          "Title": "Reasoning By Sanjay Sir",
-          "title": "Reasoning By Sanjay Sir",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F61e4511530679d80ed790c7b%2F89fbd2ac7ade6d00e8407645.jpeg",
-          "videos_count": 20,
-          "files_count": 0
-        },
-        {
-          "id": "__SUB__:1927:54",
-          "course_id": "1927",
-          "parent_id": "-1",
-          "Title": "English by Sukesh Sir",
-          "title": "English by Sukesh Sir",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "thumbnail": "",
-          "videos_count": 18,
-          "files_count": 0
-        },
-        {
-          "id": "__SUB__:1927:52",
-          "course_id": "1927",
-          "parent_id": "-1",
-          "Title": "Gk By Nikita Ma'am",
-          "title": "Gk By Nikita Ma'am",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "thumbnail": "",
-          "videos_count": 21,
-          "files_count": 0
-        },
-        {
-          "id": "__SUB__:1927:51",
-          "course_id": "1927",
-          "parent_id": "-1",
-          "Title": "Maths By Jitendera Sir",
-          "title": "Maths By Jitendera Sir",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "thumbnail": "",
-          "videos_count": 20,
-          "files_count": 0
-        },
-        {
-          "id": "__SUB__:1927:3657008",
-          "course_id": "1927",
-          "parent_id": "-1",
-          "Title": "All इंडिया Sainik School Hindi By Sonali Ma'am",
-          "title": "All इंडिया Sainik School Hindi By Sonali Ma'am",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "thumbnail": "",
-          "videos_count": 15,
-          "files_count": 0
-        }
-      ]
-    },
-    "1927::__DEMO__:1927": {
-      "courseId": "1927",
-      "parentId": "__DEMO__:1927",
-      "unlocked": false,
-      "updatedAt": "2026-12-19T20:25:14.034Z",
-      "items": [
-        {
-          "id": "289121",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 03 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 03 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F7d65c8ff8209315042c6e870%2F9bb8dce93faa15cba9cd5d18.jpg",
-          "duration": "",
-          "duration_in_secs": "2847",
-          "event_date": "2026-11-23T00:19:55.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "282209",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 02 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 02 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F816a2acf3128b724a4d7f4b6%2F6d5b80dcc17754f09b6f2700.jpg",
-          "duration": "",
-          "duration_in_secs": "2860",
-          "event_date": "2026-11-15T00:04:51.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "288569",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 03 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 03 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2Fe1a8ade252b8bdf42ca391b9%2F9a6214c7f497cbb1bb22717b.jpg",
-          "duration": "",
-          "duration_in_secs": "2847",
-          "event_date": "2026-11-21T00:17:20.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "282206",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | सैनिक बैच | Demo 01 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | सैनिक बैच | Demo 01 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F1427a137dcb75ac2348914b7%2F76d2602df2ba0369585a40bb.jpg",
-          "duration": "",
-          "duration_in_secs": "2906",
-          "event_date": "2026-11-14T23:22:49.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "286455",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | English | Noun | Demo 01 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | English | Noun | Demo 01 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F50caf8c9d5ca4259a532fbed%2Feaed1a8abc071ad45ddcaf0a.jpg",
-          "duration": "",
-          "duration_in_secs": "3411",
-          "event_date": "2026-11-19T00:12:18.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "288300",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | English | Kinds of Pronoun | Demo 02 | Sainik School",
-          "title": "All India Sainik School Exam 2027 | Class 6th | English | Kinds of Pronoun | Demo 02 | Sainik School",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2Fd8da826102c508fd65a139af%2F1b598952e8c9ba42384a0f11.jpg",
-          "duration": "",
-          "duration_in_secs": "3158",
-          "event_date": "2026-11-21T00:12:36.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "284747",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | G.K | National Symbol of India | Demo 01",
-          "title": "All India Sainik School Exam 2027 | Class 6th | G.K | National Symbol of India | Demo 01",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2Fae7116a898fcd6390af6b3ee%2F9d18a747480bc05140e6bd89.jpg",
-          "duration": "",
-          "duration_in_secs": "3123",
-          "event_date": "2026-11-17T00:03:07.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "285514",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | G.K | Water Cycle Evaporation & Codensation | Demo 2",
-          "title": "All India Sainik School Exam 2027 | Class 6th | G.K | Water Cycle Evaporation & Codensation | Demo 2",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F474aa24a68b6ebc2f3f9f7bb%2F06b2d9c481fa7cc8e7377e2c.jpg",
-          "duration": "",
-          "duration_in_secs": "3056",
-          "event_date": "2026-11-18T01:48:56.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "288299",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | G.K | Super Senses & Young Ones of Animals | Demo 03",
-          "title": "All India Sainik School Exam 2027 | Class 6th | G.K | Super Senses & Young Ones of Animals | Demo 03",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2Fa1068a8875700476638d77db%2F2c66dabe74df89a41bf77518.jpg",
-          "duration": "",
-          "duration_in_secs": "3027",
-          "event_date": "2026-11-21T00:08:46.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "282207",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Maths | सैनिक बैच | Demo 01 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Maths | सैनिक बैच | Demo 01 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2Fc3f048c37e4aae148565790c%2Fb2580863574cb8ec28b6db55.jpg",
-          "duration": "",
-          "duration_in_secs": "2826",
-          "event_date": "2026-11-14T23:41:56.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "282208",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Maths | Number System | Demo 02 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Maths | Number System | Demo 02 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F043b56665eaed3ffb1e14547%2Fddd7724f0de8e6e5613f5f52.jpg",
-          "duration": "",
-          "duration_in_secs": "2448",
-          "event_date": "2026-11-14T23:59:47.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "284746",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Maths | Number System | Demo 03 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Maths | Number System | Demo 03 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F437a3a2c362d2cb55b2d6fde%2F4a7b6943a277943069fefcc0.jpg",
-          "duration": "",
-          "duration_in_secs": "2539",
-          "event_date": "2026-11-16T23:57:43.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "285513",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Hindi | संज्ञा | Demo 01 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Hindi | संज्ञा | Demo 01 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F3590b8c32aba9442b1020d02%2Fe9c155df58f9949d3e4c41eb.jpg",
-          "duration": "",
-          "duration_in_secs": "1173",
-          "event_date": "2026-11-18T01:44:26.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 0
-        },
-        {
-          "id": "288301",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Hindi | वर्ण विचार | Demo 02 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Hindi | वर्ण विचार | Demo 02 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F562df986173ac11de2265b40%2Feb03f6e67726a43e6a17bd3b.jpg",
-          "duration": "",
-          "duration_in_secs": "2920",
-          "event_date": "2026-11-21T00:16:00.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        },
-        {
-          "id": "288570",
-          "course_id": "1927",
-          "parent_id": "__DEMO__:1927",
-          "Title": "All India Sainik School Exam 2027 | Class 6th | Hindi | वर्ण विचार 2 | Demo 03 | Sainik School 2027",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Hindi | वर्ण विचार 2 | Demo 03 | Sainik School 2027",
-          "material_type": "VIDEO",
-          "type": "VIDEO",
-          "has_video": true,
-          "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2Fd445809b12ad089be35c4bbe%2F23ff5776760259f8f6dc3789.jpg",
-          "duration": "",
-          "duration_in_secs": "2884",
-          "event_date": "2026-11-21T00:20:51.000Z",
-          "pdf_link": "",
-          "class_pdfs": [],
-          "live_status": 0,
-          "locked": false,
-          "files_count": 2
-        }
-      ]
-    },
-    "1927::__SUB__:1927:368": {
-      "courseId": "1927",
-      "parentId": "__SUB__:1927:368",
-      "unlocked": false,
-      "updatedAt": "2026-12-19T20:25:25.360Z",
-      "items": [
-        {
-          "id": "__CHAP__:1927:368:38381",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Dice (पासा)",
-          "title": "Dice (पासा)",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 2,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:23112",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Direction",
-          "title": "Direction",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 2,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:22870",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Series",
-          "title": "Series",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 1,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:11698",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Series '",
-          "title": "Series '",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 2,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:10287",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Ranking ''",
-          "title": "Ranking ''",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 3,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:6985",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Non Verbal'",
-          "title": "Non Verbal'",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 6,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:4090",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Introduction :",
-          "title": "Introduction :",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 1,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:49445",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "BLOOD RELATION#_",
-          "title": "BLOOD RELATION#_",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 1,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:1855675",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Mathematical Operations",
-          "title": "Mathematical Operations",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 1,
-          "files_count": 0
-        },
-        {
-          "id": "__CHAP__:1927:368:5327577",
-          "course_id": "1927",
-          "parent_id": "__SUB__:1927:368",
-          "Title": "Age;;",
-          "title": "Age;;",
-          "material_type": "FOLDER",
-          "type": "FOLDER",
-          "videos_count": 1,
-          "files_count": 0
-        }
-      ]
     }
   },
   "extrasCache": {
@@ -6615,7 +6109,7 @@
     "721": {
       "courseId": "721",
       "unlocked": true,
-      "updatedAt": "2026-12-19T20:41:54.861Z",
+      "updatedAt": "2026-12-11T16:38:53.854Z",
       "data": {
         "live": [],
         "recent": [
@@ -6627,19 +6121,12 @@
             "title": "Class 9 Maths | Half Yearly Exam 2026 | Paper Decoded + Important Questions | Class 9 maths One Shot",
             "material_type": "VIDEO",
             "type": "VIDEO",
-            "has_video": true,
             "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F365ccb697f32daca708f-176985%2F73a53b59befa1581fab694af.jpg",
             "duration": "",
             "duration_in_secs": "9196",
             "event_date": "2026-09-28T03:34:28.000Z",
-            "pdf_link": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/pdfs/e904e98ed0c9c891083698d8/a9c342fb379912a0ee56261a.pdf",
-            "class_pdfs": [
-              {
-                "id": "158570_pdf_0",
-                "title": "Class 9 Maths | Half Yearly Exam 2026 | Paper Decoded + Important Questions | Class 9 maths One Shot",
-                "pdf_link": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/pdfs/e904e98ed0c9c891083698d8/a9c342fb379912a0ee56261a.pdf"
-              }
-            ],
+            "pdf_link": "",
+            "class_pdfs": [],
             "live_status": 0,
             "locked": false,
             "files_count": 1
@@ -6652,7 +6139,6 @@
             "title": "Class 9 English | How I Taught My Grandmother to Read | Class 9th English (Kaveri) | NCERT Express",
             "material_type": "VIDEO",
             "type": "VIDEO",
-            "has_video": true,
             "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F110f104acf6a4fc1ea36-269844%2F4e1d7a8afe7eb48d1bd1f112.jpg",
             "duration": "",
             "duration_in_secs": "2688",
@@ -6671,7 +6157,6 @@
             "title": "Class 9 English | How I Taught My Grandmother to Read | Class 9th English (Kaveri) | NCERT Express",
             "material_type": "VIDEO",
             "type": "VIDEO",
-            "has_video": true,
             "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F42ae46123b315027f722-277393%2F69127dde60b2c27b1cdb7a1a.jpg",
             "duration": "",
             "duration_in_secs": "2688",
@@ -6690,7 +6175,6 @@
             "title": "Class 9 Science | How Forces Affect Motion | Class 9th Science | NCERT Express Class - 01",
             "material_type": "VIDEO",
             "type": "VIDEO",
-            "has_video": true,
             "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F98888e49cbf1b007d394-269846%2F1ebcd1cc38698e6431dc5987.jpg",
             "duration": "",
             "duration_in_secs": "2781",
@@ -6709,7 +6193,6 @@
             "title": "Class 9 Science | How Forces Affect Motion | Class 9th Science | NCERT Express Class - 02",
             "material_type": "VIDEO",
             "type": "VIDEO",
-            "has_video": true,
             "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2Fed3229549024b02e4550-277396%2F2914d09d2495e20a05406622.jpg",
             "duration": "",
             "duration_in_secs": "2036",
@@ -6728,7 +6211,6 @@
             "title": "Class 9 SST | Ocean and Life  | Class 9th SST (Discover Social Science) | NCERT Express Class - 01",
             "material_type": "VIDEO",
             "type": "VIDEO",
-            "has_video": true,
             "thumbnail": "/api/img_proxy?url=https%3A%2F%2Fmedia-legacy.rojgarwithankit.co.in%2Fdigital-courses%2Fmedia%2Fimages%2F65f94b8a855a356f79eb-digital_course_content_sources%2F9490089f1cc3e11795fb-269847%2Ff0a745e683c64e0b5f348a6b.jpg",
             "duration": "",
             "duration_in_secs": "3180",
@@ -7526,35 +7008,6 @@
         }
       ],
       "updatedAt": "2026-12-11T16:42:57.268Z"
-    },
-    "1927::289121": {
-      "courseId": "1927",
-      "videoId": "289121",
-      "title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 03 | Sainik School 2027",
-      "video_type": "hls",
-      "decoded_video_link": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/videos/d2f8389460ec3f92091edd64/480p/099445fe031aa17219d7647a.m3u8",
-      "file_link": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/videos/d2f8389460ec3f92091edd64/480p/099445fe031aa17219d7647a.m3u8",
-      "qualities": [
-        {
-          "quality": "Auto (HLS)",
-          "url": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/videos/d2f8389460ec3f92091edd64/480p/099445fe031aa17219d7647a.m3u8",
-          "type": "hls"
-        }
-      ],
-      "decoded_pdf_link": "https://media-legacy.rojgarwithankit.co.in/course-pdfs/962bd905-ce5d-4b5d-95df-fdc841cd320d.pdf",
-      "class_pdfs": [
-        {
-          "id": "289121_pdf_0",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 03 | Sainik School 2027",
-          "pdf_link": "https://media-legacy.rojgarwithankit.co.in/course-pdfs/962bd905-ce5d-4b5d-95df-fdc841cd320d.pdf"
-        },
-        {
-          "id": "289121_pdf_1",
-          "title": "All India Sainik School Exam 2027 | Class 6th | Reasoning | Series | Demo 03 | Sainik School 2027",
-          "pdf_link": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/pdfs/2775dd21904ce414ad8710ff/ac1cf96eb70253f86748650d.pdf"
-        }
-      ],
-      "updatedAt": "2026-12-19T20:26:37.468Z"
     }
   }
 }
