@@ -1,202 +1,6 @@
 {
   "new": [
     {
-      "id": "720",
-      "title": "CLASS 10th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/6c25a8a801b539f338ca-720/b22996be99698a93fb7c5bf7.jpeg",
-      "slug": "class-10th-cbse-free-classes-rwa-cbse-classes-741",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🚀 CLASS 9th & 10th CBSE – Free Classes | \"RWA CBSE 9th & 10th\" 🌟 ✨ अब कक्षा 9वीं और 10वीं की पढ़ाई होगी बिल्कुल मुफ्त – मजबूत नींव के साथ करें बोर्ड परीक्षा की शानदार तैयारी! ✨ कक्षा 9वीं और 10वीं हर विद्यार्थी के शैक्षणिक जीवन की सबसे मह…",
-      "isFree": true
-    },
-    {
-      "id": "721",
-      "title": "CLASS 9th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/4726232f02f2be1b17d0-721/3d010e5c75a6b3320f872bb8.jpeg",
-      "slug": "class-9th-cbse-free-classes-rwa-cbse-classes-742",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 9th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "722",
-      "title": "CLASS 11th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/2c99b7b96dedddc3ea02-722/cb225731baf6369905d24775.jpeg",
-      "slug": "class-11th-cbse-free-classes-rwa-cbse-classes-743",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 11th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "723",
-      "title": "CLASS 12th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/bf760e1d41a65e368dd4-723/242c091f32df11cfeac21677.jpeg",
-      "slug": "class-12th-cbse-free-classes-rwa-cbse-classes-744",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 12th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "735",
-      "title": "RWA Bihar Board Class 11th Free batch",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/efd24061f46543945590-735/124cbfb23bc8be860255619e.jpeg",
-      "slug": "rwa-bihar-board-class-11th-free-batch-756",
-      "category": "Bihar Board RWA",
-      "tags": [
-        "Bihar Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "RWA Bihar Board Class 11th Free batch",
-      "isFree": true
-    },
-    {
-      "id": "736",
-      "title": "RWA Bihar Board Class 12th Free batch",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/718f152d535962dda485-736/6171e73a2be0692c2d613563.jpeg",
-      "slug": "rwa-bihar-board-class-12th-free-batch-757",
-      "category": "Bihar Board RWA",
-      "tags": [
-        "Bihar Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "RWA Bihar Board Class 12th Free batch",
-      "isFree": true
-    },
-    {
-      "id": "411",
-      "title": "SSC Foundation Batch 2026 (संकल्प बैच)",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/9949dc4bacfa3b2ad9d9-411/e184fece62d2f0e4d84968be.jpg",
-      "slug": "ssc-foundation-batch-2026-423",
-      "category": "RWA SSC EXAMS",
-      "tags": [
-        "RWA SSC EXAMS",
-        "Rojgar with Ankit"
-      ],
-      "tag": "₹999",
-      "access": "paid",
-      "priceLabel": "₹999",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "SSC फाउंडेशन बैच 2026 संकल्प बैच संकल्प बैच विशेष रूप से SSC फाउंडेशन 2026 की परीक्षा की तैयारी के लिए डिज़ाइन किया गया है। इस बैच में आपको सभी मुख्य विषयों की गहन और एग्जाम-ओरिएंटेड तैयारी मिलेगी, जिससे आप अपनी परीक्षा में अच्छे अंक प्राप्…",
-      "hasDemo": true
-    },
-    {
-      "id": "344",
-      "title": "Science Special Foundation Batch 2025",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/01b0dbc09c2f1779a664-344/30ec5ca8d61fd478a1276c95.jpeg",
-      "slug": "science-special-foundation-batch-2025-356",
-      "category": "RWA Railway Exams",
-      "tags": [
-        "RWA Railway Exams",
-        "Rojgar with Ankit",
-        "All Courses"
-      ],
-      "tag": "₹299",
-      "access": "paid",
-      "priceLabel": "₹299",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "Science Special Foundation Batch 2025",
-      "hasDemo": true
-    },
-    {
-      "id": "1833",
-      "title": "SSC Mains 2026 Champions Batch **",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/936a3c1d1af9b99fa423dbb8/48c7584c98219fd79c98f705.jpeg",
-      "slug": "ssc-mains-2026-champions-batch-784",
-      "category": "RWA SSC EXAMS",
-      "tags": [
-        "RWA SSC EXAMS"
-      ],
-      "tag": "Free",
-      "access": "paid",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🚀 SSC Mains 2026 – \"CHAMPIONS BATCH\" | मेन्स में जीत की संपूर्ण तैयारी 🏆🌟 ✨ चैंपियन वही बनता है जो निर्णायक मुकाबले में सबसे दमदार प्रदर्शन करे – SSC Mains 2026 की जीत अब होगी आपकी! ✨ 📖 प्रस्तावना (Introduction) क्या आप SSC Mains 2026 क…"
-    },
-    {
-      "id": "1834",
-      "title": "SSC Foundation Batch 2026 (संकल्प बैच) **",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/9949dc4bacfa3b2ad9d9-411/e184fece62d2f0e4d84968be.jpg",
-      "slug": "ssc-foundation-batch-2026-785",
-      "category": "RWA SSC EXAMS",
-      "tags": [
-        "RWA SSC EXAMS",
-        "Rojgar with Ankit"
-      ],
-      "tag": "Free",
-      "access": "paid",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "SSC फाउंडेशन बैच 2026 संकल्प बैच संकल्प बैच विशेष रूप से SSC फाउंडेशन 2026 की परीक्षा की तैयारी के लिए डिज़ाइन किया गया है। इस बैच में आपको सभी मुख्य विषयों की गहन और एग्जाम-ओरिएंटेड तैयारी मिलेगी, जिससे आप अपनी परीक्षा में अच्छे अंक प्राप्…"
-    },
-    {
-      "id": "1946",
-      "title": "SSC MTS 2026–27 – विश्वास बैच Hindi Medium **",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/9f8d50ec94c5e21523994dfb/3cf7acf60458811172b13fb5.png",
-      "slug": "ssc-mts-2026-27-hindi-medium-853",
-      "category": "RWA SSC EXAMS",
-      "tags": [
-        "RWA SSC EXAMS"
-      ],
-      "tag": "Free",
-      "access": "paid",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🏆 SSC MTS 2026–27 – \"विश्वास बैच\" | सरकारी नौकरी के सपने को दें सफलता की नई दिशा! 🚀 🌟 आपका लक्ष्य SSC MTS में चयन, आपकी तैयारी RWA के विश्वास बैच के साथ! यदि आप SSC MTS 2026–27 (Staff Selection Commission – Multi-Tasking Staff) भर्ती परी…"
-    },
-    {
-      "id": "1947",
-      "title": "SSC MTS 2026–27 – विश्वास बैच English Medium  **",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/f9355923a9caa5bd31d1f1d8/e828a64b79a549b344a67c53.png",
-      "slug": "ssc-mts-2026-27-english-medium-854",
-      "category": "RWA SSC EXAMS",
-      "tags": [
-        "RWA SSC EXAMS"
-      ],
-      "tag": "Free",
-      "access": "paid",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🏆 SSC MTS 2026–27 – \"विश्वास बैच\" | सरकारी नौकरी के सपने को दें सफलता की नई दिशा! 🚀 🌟 आपका लक्ष्य SSC MTS में चयन, आपकी तैयारी RWA के विश्वास बैच के साथ! यदि आप SSC MTS 2026–27 (Staff Selection Commission – Multi-Tasking Staff) भर्ती परी…"
-    },
-    {
       "id": "2076",
       "title": "UP Police Constable 2026 –  खाकी Again बैच 2.0",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/be36d318-c275-4304-b1ff-5024dacb62a4.jpg",
@@ -3195,6 +2999,23 @@
       "hasDemo": true
     },
     {
+      "id": "411",
+      "title": "SSC Foundation Batch 2026 (संकल्प बैच)",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/9949dc4bacfa3b2ad9d9-411/e184fece62d2f0e4d84968be.jpg",
+      "slug": "ssc-foundation-batch-2026-423",
+      "category": "RWA SSC EXAMS",
+      "tags": [
+        "RWA SSC EXAMS",
+        "Rojgar with Ankit"
+      ],
+      "tag": "₹999",
+      "access": "paid",
+      "priceLabel": "₹999",
+      "validityLabel": "VALID FOR 24 MONTHS",
+      "summary": "SSC फाउंडेशन बैच 2026 संकल्प बैच संकल्प बैच विशेष रूप से SSC फाउंडेशन 2026 की परीक्षा की तैयारी के लिए डिज़ाइन किया गया है। इस बैच में आपको सभी मुख्य विषयों की गहन और एग्जाम-ओरिएंटेड तैयारी मिलेगी, जिससे आप अपनी परीक्षा में अच्छे अंक प्राप्…",
+      "hasDemo": true
+    },
+    {
       "id": "447",
       "title": "मध्य प्रदेश  ( MP Foundation Batch 2026 )",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/b1fd4e9a4d6b44e4302d-products/045821347dfefccb3037-course_v2_459/b24c71c218e236f1ece0eb26.jpeg",
@@ -3339,6 +3160,24 @@
       "priceLabel": "₹1999",
       "validityLabel": "VALID FOR 24 MONTHS",
       "summary": "RWA Tech. & Non Tech Foundation Batch 2025-26",
+      "hasDemo": true
+    },
+    {
+      "id": "344",
+      "title": "Science Special Foundation Batch 2025",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/01b0dbc09c2f1779a664-344/30ec5ca8d61fd478a1276c95.jpeg",
+      "slug": "science-special-foundation-batch-2025-356",
+      "category": "RWA Railway Exams",
+      "tags": [
+        "RWA Railway Exams",
+        "Rojgar with Ankit",
+        "All Courses"
+      ],
+      "tag": "₹299",
+      "access": "paid",
+      "priceLabel": "₹299",
+      "validityLabel": "VALID FOR 24 MONTHS",
+      "summary": "Science Special Foundation Batch 2025",
       "hasDemo": true
     },
     {
