@@ -101,38 +101,6 @@
       "isFree": true
     },
     {
-      "id": "519",
-      "title": "IIT JEE 2027 Foundation (परिवर्तन बैच)",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/c1c781d7d256ce51e45d-519/fbe2e2bb56b9decd4519ef98.jpeg",
-      "slug": "iit-jee-2027-foundation-532",
-      "category": "IIT JEE RWA",
-      "tags": [
-        "IIT JEE RWA",
-        "RWA TUITION CLASSES"
-      ],
-      "tag": "₹1999",
-      "access": "paid",
-      "priceLabel": "₹1999",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "IIT JEE 2027 Foundation बैच 🚀 अगर आप IIT JEE 2027 की तैयारी करना चाहते हैं, तो यह बैच आपके लिए एक बेहतरीन अवसर है! यह बैच विशेष रूप से IIT JEE की प्रारंभिक तैयारी के लिए डिजाइन किया गया है। इसमें आपको मिलेगा उच्च गुणवत्ता वाला शिक्षण, लाइव…",
-      "hasDemo": true
-    },
-    {
-      "id": "476",
-      "title": "CUET UG 2026 – प्रवेश 3.0 बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/da75428e6417e5c67f85-476/e6d1af1cf9ef8ba22cbf37b9.jpg",
-      "slug": "cuet-ug-2026-3-0-488",
-      "category": "RWA TUITION CLASSES",
-      "tags": [
-        "RWA TUITION CLASSES"
-      ],
-      "tag": "Free",
-      "access": "paid",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CUET UG 2026 – प्रवेश 3.0 बैच CUET UG 2026 के लिए “प्रवेश 3.0 बैच” तैयार है, छात्रों को CUET UG के लिए comprehensive preparation देगा। इस बैच में आपको मिलेगी complete study plan , live classes , doubt clearing sessions , और personalized men…"
-    },
-    {
       "id": "2076",
       "title": "UP Police Constable 2026 –  खाकी Again बैच 2.0",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/be36d318-c275-4304-b1ff-5024dacb62a4.jpg",
@@ -2827,6 +2795,23 @@
       "hasDemo": true
     },
     {
+      "id": "519",
+      "title": "IIT JEE 2027 Foundation (परिवर्तन बैच)",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/c1c781d7d256ce51e45d-519/fbe2e2bb56b9decd4519ef98.jpeg",
+      "slug": "iit-jee-2027-foundation-532",
+      "category": "IIT JEE RWA",
+      "tags": [
+        "IIT JEE RWA",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹1999",
+      "access": "paid",
+      "priceLabel": "₹1999",
+      "validityLabel": "VALID FOR 24 MONTHS",
+      "summary": "IIT JEE 2027 Foundation बैच 🚀 अगर आप IIT JEE 2027 की तैयारी करना चाहते हैं, तो यह बैच आपके लिए एक बेहतरीन अवसर है! यह बैच विशेष रूप से IIT JEE की प्रारंभिक तैयारी के लिए डिजाइन किया गया है। इसमें आपको मिलेगा उच्च गुणवत्ता वाला शिक्षण, लाइव…",
+      "hasDemo": true
+    },
+    {
       "id": "516",
       "title": "राजस्थान CET 10+2, Graducation (नींव बैच)",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/b1fd4e9a4d6b44e4302d-products/fec9d88363710fadb6e4-course_v2_529/a3998542ed45a34990ce5f4f.jpeg",
@@ -3673,6 +3658,97 @@
       "hasDemo": false
     },
     {
+      "id": "2110",
+      "title": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/1dc39d54-d3ed-47b7-bfc0-f52ef0f6bf39.jpg",
+      "slug": "up-board-class-12-english-medium-pcm",
+      "category": "UP Board English Medium RWA",
+      "tags": [
+        "UP Board English Medium RWA",
+        "All Courses",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹299",
+      "access": "paid",
+      "priceLabel": "₹299",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "hasDemo": false
+    },
+    {
+      "id": "2111",
+      "title": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCB : ज्ञानी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/9e820406-ef57-4a8a-a70b-1f16eea24541.jpg",
+      "slug": "up-board-class-12-english-medium-pcb",
+      "category": "UP Board English Medium RWA",
+      "tags": [
+        "UP Board English Medium RWA",
+        "All Courses",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹299",
+      "access": "paid",
+      "priceLabel": "₹299",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "hasDemo": false
+    },
+    {
+      "id": "2112",
+      "title": "UP BOARD 2027  CLASS 10 - ज्ञानी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/fe13a210-e262-4c8c-aebf-3afa94aedd9d.jpg",
+      "slug": "up-board-class-10-english-medium-pcb",
+      "category": "UP Board English Medium RWA",
+      "tags": [
+        "UP Board English Medium RWA",
+        "All Courses",
+        "UP Board 10th RWA",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹299",
+      "access": "paid",
+      "priceLabel": "₹299",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "hasDemo": false
+    },
+    {
+      "id": "2113",
+      "title": "UP BOARD 2027 CLASS 12 - HINDI MEDIUM : PCB : ज्ञानी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/7ffa567b-7267-48bc-888f-820b8c3175fe.jpg",
+      "slug": "up-board-class-10-hindi-medium-pcb",
+      "category": "UP Board English Medium RWA",
+      "tags": [
+        "UP Board English Medium RWA",
+        "All Courses",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹299",
+      "access": "paid",
+      "priceLabel": "₹299",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "hasDemo": false
+    },
+    {
+      "id": "2114",
+      "title": "UP BOARD 2027 CLASS 12 - HINDI MEDIUM : PCM : ज्ञानी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/d77fef66-c00b-45ac-8ae5-2a952d64fefb.jpg",
+      "slug": "up-board-class-12-hindi-medium-pcb",
+      "category": "UP Board English Medium RWA",
+      "tags": [
+        "UP Board English Medium RWA",
+        "All Courses",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹299",
+      "access": "paid",
+      "priceLabel": "₹299",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "hasDemo": false
+    },
+    {
       "id": "free_35",
       "title": "बिहार दरोगा बहाली 2025 (दरोगा बैच)",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/89ff711d7f15391d2d15658e/697a9b5f5fa297e0dc78aded.jpeg",
@@ -4040,7 +4116,7 @@
       "id": "13",
       "title": "All Courses",
       "tint": "orange",
-      "courseCount": 48
+      "courseCount": 53
     },
     {
       "id": "58",
@@ -4052,7 +4128,7 @@
       "id": "64",
       "title": "UP Board 10th RWA",
       "tint": "pink",
-      "courseCount": 1
+      "courseCount": 2
     },
     {
       "id": "67",
