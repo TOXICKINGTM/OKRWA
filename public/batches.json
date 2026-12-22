@@ -571,7 +571,7 @@
       "category": "UP Board English Medium RWA",
       "tags": [
         "UP Board English Medium RWA",
-        "All Courses",
+        "all",
         "RWA TUITION CLASSES"
       ],
       "tag": "₹399",
@@ -589,7 +589,7 @@
       "category": "UP Board English Medium RWA",
       "tags": [
         "UP Board English Medium RWA",
-        "All Courses",
+        "all",
         "RWA TUITION CLASSES"
       ],
       "tag": "₹399",
@@ -604,10 +604,9 @@
       "title": "UP BOARD 2027  CLASS 10 - ज्ञानी बैच",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/fe13a210-e262-4c8c-aebf-3afa94aedd9d.jpg",
       "slug": "up-board-class-10-english-medium-pcb",
-      "category": "UP Board English Medium RWA",
+      "category": "all",
       "tags": [
-        "UP Board English Medium RWA",
-        "All Courses",
+        "all",
         "UP Board 10th RWA",
         "RWA TUITION CLASSES"
       ],
@@ -626,7 +625,7 @@
       "category": "UP Board English Medium RWA",
       "tags": [
         "UP Board English Medium RWA",
-        "All Courses",
+        "all",
         "RWA TUITION CLASSES"
       ],
       "tag": "₹399",
@@ -644,7 +643,7 @@
       "category": "UP Board English Medium RWA",
       "tags": [
         "UP Board English Medium RWA",
-        "All Courses",
+        "all",
         "RWA TUITION CLASSES"
       ],
       "tag": "₹399",
@@ -4086,7 +4085,7 @@
       "id": "68",
       "title": "UP Board English Medium RWA",
       "tint": "orange",
-      "courseCount": 7
+      "courseCount": 6
     },
     {
       "id": "60",
@@ -4116,7 +4115,7 @@
       "id": "13",
       "title": "All Courses",
       "tint": "orange",
-      "courseCount": 53
+      "courseCount": 48
     },
     {
       "id": "58",
@@ -4140,7 +4139,7 @@
       "id": "120",
       "title": "all",
       "tint": "blue",
-      "courseCount": 7
+      "courseCount": 12
     },
     {
       "id": "34",
