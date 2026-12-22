@@ -1,172 +1,6 @@
 {
   "new": [
     {
-      "id": "519",
-      "title": "IIT JEE 2027 Foundation (परिवर्तन बैच)",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/c1c781d7d256ce51e45d-519/fbe2e2bb56b9decd4519ef98.jpeg",
-      "slug": "iit-jee-2027-foundation-532",
-      "category": "IIT JEE RWA",
-      "tags": [
-        "IIT JEE RWA",
-        "RWA TUITION CLASSES"
-      ],
-      "tag": "₹1999",
-      "access": "paid",
-      "priceLabel": "₹1999",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "IIT JEE 2027 Foundation बैच 🚀 अगर आप IIT JEE 2027 की तैयारी करना चाहते हैं, तो यह बैच आपके लिए एक बेहतरीन अवसर है! यह बैच विशेष रूप से IIT JEE की प्रारंभिक तैयारी के लिए डिजाइन किया गया है। इसमें आपको मिलेगा उच्च गुणवत्ता वाला शिक्षण, लाइव…",
-      "hasDemo": true
-    },
-    {
-      "id": "476",
-      "title": "CUET UG 2026 – प्रवेश 3.0 बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/da75428e6417e5c67f85-476/e6d1af1cf9ef8ba22cbf37b9.jpg",
-      "slug": "cuet-ug-2026-3-0-488",
-      "category": "RWA TUITION CLASSES",
-      "tags": [
-        "RWA TUITION CLASSES"
-      ],
-      "tag": "Free",
-      "access": "paid",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CUET UG 2026 – प्रवेश 3.0 बैच CUET UG 2026 के लिए “प्रवेश 3.0 बैच” तैयार है, छात्रों को CUET UG के लिए comprehensive preparation देगा। इस बैच में आपको मिलेगी complete study plan , live classes , doubt clearing sessions , और personalized men…"
-    },
-    {
-      "id": "720",
-      "title": "CLASS 10th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/6c25a8a801b539f338ca-720/b22996be99698a93fb7c5bf7.jpeg",
-      "slug": "class-10th-cbse-free-classes-rwa-cbse-classes-741",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🚀 CLASS 9th & 10th CBSE – Free Classes | \"RWA CBSE 9th & 10th\" 🌟 ✨ अब कक्षा 9वीं और 10वीं की पढ़ाई होगी बिल्कुल मुफ्त – मजबूत नींव के साथ करें बोर्ड परीक्षा की शानदार तैयारी! ✨ कक्षा 9वीं और 10वीं हर विद्यार्थी के शैक्षणिक जीवन की सबसे मह…",
-      "isFree": true
-    },
-    {
-      "id": "721",
-      "title": "CLASS 9th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/4726232f02f2be1b17d0-721/3d010e5c75a6b3320f872bb8.jpeg",
-      "slug": "class-9th-cbse-free-classes-rwa-cbse-classes-742",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 9th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "722",
-      "title": "CLASS 11th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/2c99b7b96dedddc3ea02-722/cb225731baf6369905d24775.jpeg",
-      "slug": "class-11th-cbse-free-classes-rwa-cbse-classes-743",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 11th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "723",
-      "title": "CLASS 12th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/bf760e1d41a65e368dd4-723/242c091f32df11cfeac21677.jpeg",
-      "slug": "class-12th-cbse-free-classes-rwa-cbse-classes-744",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 12th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "735",
-      "title": "RWA Bihar Board Class 11th Free batch",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/efd24061f46543945590-735/124cbfb23bc8be860255619e.jpeg",
-      "slug": "rwa-bihar-board-class-11th-free-batch-756",
-      "category": "Bihar Board RWA",
-      "tags": [
-        "Bihar Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "RWA Bihar Board Class 11th Free batch",
-      "isFree": true
-    },
-    {
-      "id": "736",
-      "title": "RWA Bihar Board Class 12th Free batch",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/718f152d535962dda485-736/6171e73a2be0692c2d613563.jpeg",
-      "slug": "rwa-bihar-board-class-12th-free-batch-757",
-      "category": "Bihar Board RWA",
-      "tags": [
-        "Bihar Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "RWA Bihar Board Class 12th Free batch",
-      "isFree": true
-    },
-    {
-      "id": "541",
-      "title": "SSC GD भर्ती 2027 (वीर बैच)",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/afb925f4d7f87dd9e223-541/d9df7373f59d6fa02b658014.jpeg",
-      "slug": "ssc-gd-2027-556",
-      "category": "RWA SSC EXAMS",
-      "tags": [
-        "RWA SSC EXAMS",
-        "Rojgar with Ankit"
-      ],
-      "tag": "₹799",
-      "access": "paid",
-      "priceLabel": "₹799",
-      "validityLabel": "VALID FOR 12 MONTHS",
-      "summary": "🎖️ SSC GD 2027 - \"वीर बैच\": देश सेवा और वर्दी पाने का आपका सबसे बड़ा संकल्प! 🌟 क्या आप SSC GD 2027 परीक्षा को क्रैक करके BSF, CISF, CRPF, SSB, ITBP, AR या SSF जैसे प्रतिष्ठित बलों में शामिल होकर देश की सेवा करने का जज्बा रखते हैं? आपके इस…",
-      "hasDemo": true
-    },
-    {
-      "id": "2021",
-      "title": "RRB Group D 2026-2027 विजेता बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/6df6fbd2-7cf0-469c-81cf-b8e692e77318.jpg",
-      "slug": "rrb-group-d-2026-2027",
-      "category": "RWA Railway Exams",
-      "tags": [
-        "RWA Railway Exams",
-        "All Courses"
-      ],
-      "tag": "₹799",
-      "access": "paid",
-      "priceLabel": "₹799",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🚆 RRB Group-D – \"विजेता बैच\" | भारतीय रेलवे में सरकारी नौकरी के सपने को दें नई दिशा! 🏆 🌟 परिचय (Introduction) क्या आपका सपना भारतीय रेलवे में सरकारी नौकरी प्राप्त करना है? क्या आप RRB Group-D भर्ती परीक्षा की तैयारी के लिए सही रणनीति, उप…",
-      "hasDemo": true
-    },
-    {
       "id": "2076",
       "title": "UP Police Constable 2026 –  खाकी Again बैच 2.0",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/be36d318-c275-4304-b1ff-5024dacb62a4.jpg",
@@ -214,6 +48,23 @@
       "validityLabel": "VALID FOR 24 MONTHS",
       "summary": "👮 UPSI 2026-27 – थानेदार बैच 2.0 | खाकी वर्दी के सपने को दें सही दिशा!🌟 परिचय (Introduction)क्या आपका सपना उत्तर प्रदेश पुलिस में Sub-Inspector बनकर खाकी वर्दी पहनने का है? क्या आप UPSI भर्ती परीक्षा की तैयारी के लिए सही रणनीति और अनुभवी…",
       "hasDemo": false
+    },
+    {
+      "id": "2021",
+      "title": "RRB Group D 2026-2027 विजेता बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/6df6fbd2-7cf0-469c-81cf-b8e692e77318.jpg",
+      "slug": "rrb-group-d-2026-2027",
+      "category": "RWA Railway Exams",
+      "tags": [
+        "RWA Railway Exams",
+        "All Courses"
+      ],
+      "tag": "₹799",
+      "access": "paid",
+      "priceLabel": "₹799",
+      "validityLabel": "VALID FOR 24 MONTHS",
+      "summary": "🚆 RRB Group-D – \"विजेता बैच\" | भारतीय रेलवे में सरकारी नौकरी के सपने को दें नई दिशा! 🏆 🌟 परिचय (Introduction) क्या आपका सपना भारतीय रेलवे में सरकारी नौकरी प्राप्त करना है? क्या आप RRB Group-D भर्ती परीक्षा की तैयारी के लिए सही रणनीति, उप…",
+      "hasDemo": true
     },
     {
       "id": "2049",
@@ -1649,6 +1500,23 @@
       "hasDemo": true
     },
     {
+      "id": "541",
+      "title": "SSC GD भर्ती 2027 (वीर बैच)",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/afb925f4d7f87dd9e223-541/d9df7373f59d6fa02b658014.jpeg",
+      "slug": "ssc-gd-2027-556",
+      "category": "RWA SSC EXAMS",
+      "tags": [
+        "RWA SSC EXAMS",
+        "Rojgar with Ankit"
+      ],
+      "tag": "₹799",
+      "access": "paid",
+      "priceLabel": "₹799",
+      "validityLabel": "VALID FOR 12 MONTHS",
+      "summary": "🎖️ SSC GD 2027 - \"वीर बैच\": देश सेवा और वर्दी पाने का आपका सबसे बड़ा संकल्प! 🌟 क्या आप SSC GD 2027 परीक्षा को क्रैक करके BSF, CISF, CRPF, SSB, ITBP, AR या SSF जैसे प्रतिष्ठित बलों में शामिल होकर देश की सेवा करने का जज्बा रखते हैं? आपके इस…",
+      "hasDemo": true
+    },
+    {
       "id": "717",
       "title": "ARMY 2027 – योद्धा बैच (GD, TDN, WMP )",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/1191bc5103d49c78bf6a3833/3a0ff2819b29a668a3f5e3dd.jpeg",
@@ -2942,6 +2810,23 @@
       "priceLabel": "₹799",
       "validityLabel": "VALID FOR 24 MONTHS",
       "summary": "यह CRPF भर्ती 2026 CONSTABLE & TRADESMAN उन छात्रों के लिए है जो CRPF भर्ती 2026 CONSTABLE & TRADESMAN के रूप में भर्ती होने की तैयारी कर रहे हैं। इस बैच में छात्रों को बेहतरीन शिक्षा और मार्गदर्शन मिलेगा, जो उन्हें CRPF भर्ती 2026 परीक्षा…",
+      "hasDemo": true
+    },
+    {
+      "id": "519",
+      "title": "IIT JEE 2027 Foundation (परिवर्तन बैच)",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/c1c781d7d256ce51e45d-519/fbe2e2bb56b9decd4519ef98.jpeg",
+      "slug": "iit-jee-2027-foundation-532",
+      "category": "IIT JEE RWA",
+      "tags": [
+        "IIT JEE RWA",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹1999",
+      "access": "paid",
+      "priceLabel": "₹1999",
+      "validityLabel": "VALID FOR 24 MONTHS",
+      "summary": "IIT JEE 2027 Foundation बैच 🚀 अगर आप IIT JEE 2027 की तैयारी करना चाहते हैं, तो यह बैच आपके लिए एक बेहतरीन अवसर है! यह बैच विशेष रूप से IIT JEE की प्रारंभिक तैयारी के लिए डिजाइन किया गया है। इसमें आपको मिलेगा उच्च गुणवत्ता वाला शिक्षण, लाइव…",
       "hasDemo": true
     },
     {
