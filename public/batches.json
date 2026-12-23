@@ -212,6 +212,23 @@
       "hasDemo": false
     },
     {
+      "id": "1975",
+      "title": "AIIMS Paramedical & B.Sc Nursing 2027 – आरोग्य बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/545ecca8253092941a89f720/b1b13ea5662f6d7f805ca996.jpeg",
+      "slug": "aiims-paramedical-b-sc-nursing-2027-859",
+      "category": "NEET Medical RWA",
+      "tags": [
+        "NEET Medical RWA",
+        "All Courses"
+      ],
+      "tag": "₹699",
+      "access": "paid",
+      "priceLabel": "₹699",
+      "validityLabel": "VALID FOR 24 MONTHS",
+      "summary": "🏥 AIIMS Paramedical & B.Sc Nursing 2027 – \"आरोग्य बैच\" | मेडिकल क्षेत्र में अपने सपनों को दें नई उड़ान! 🚀 🌟 परिचय (Introduction) क्या आप AIIMS Paramedical & B.Sc Nursing 2027 की प्रवेश परीक्षा की तैयारी कर रहे हैं और मेडिकल एवं हेल्थकेयर…",
+      "hasDemo": true
+    },
+    {
       "id": "1976",
       "title": "UP TET FEB 2027 – समर्थ बैच | Upper Primary Level (कक्षा 6–8)",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/b5ea558b-42b3-45f9-8cb3-53b5e02d542c.jpg",
@@ -468,19 +485,6 @@
       "priceLabel": "₹799",
       "validityLabel": "VALID FOR 24 MONTHS",
       "summary": "📡 RRB ALP 2026 CBT-2 – \"तेजस बैच 3.0\" | Electronic Mechanic / Instrument Mechanic / Mechanic Radio T.V. की विशेष तैयारी! 🚆🚀 🌟 आपका लक्ष्य रेलवे में असिस्टेंट लोको पायलट बनना, आपकी तकनीकी तैयारी RWA के तेजस बैच 3.0 के साथ! यदि आप RRB ALP…",
-      "hasDemo": true
-    },
-    {
-      "id": "1975",
-      "title": "AIIMS Paramedical & B.Sc Nursing 2027 – आरोग्य बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/545ecca8253092941a89f720/b1b13ea5662f6d7f805ca996.jpeg",
-      "slug": "aiims-paramedical-b-sc-nursing-2027-859",
-      "category": "Rojgar With Ankit",
-      "tag": "₹699",
-      "access": "paid",
-      "priceLabel": "₹699",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🏥 AIIMS Paramedical & B.Sc Nursing 2027 – \"आरोग्य बैच\" | मेडिकल क्षेत्र में अपने सपनों को दें नई उड़ान! 🚀 🌟 परिचय (Introduction) क्या आप AIIMS Paramedical & B.Sc Nursing 2027 की प्रवेश परीक्षा की तैयारी कर रहे हैं और मेडिकल एवं हेल्थकेयर…",
       "hasDemo": true
     },
     {
@@ -2780,23 +2784,6 @@
       "hasDemo": true
     },
     {
-      "id": "521",
-      "title": "UP (GET) GNM 2026 - संजीवनी बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/13c440c65a2af9eaad9c-521/6086a193bfd56f19bb293193.jpeg",
-      "slug": "up-get-gnm-2026-534",
-      "category": "NEET Medical RWA",
-      "tags": [
-        "NEET Medical RWA",
-        "RWA TUITION CLASSES"
-      ],
-      "tag": "₹599",
-      "access": "paid",
-      "priceLabel": "₹599",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🌟 UP (GET) GNM 2026 - संजीवनी बैच: आपके नर्सिंग करियर की शानदार शुरुआत! 🌟 क्या आप UP (GET) GNM 2026 परीक्षा की बेहतरीन तैयारी करना चाहते हैं और पहले ही प्रयास में अपनी सीट पक्की करना चाहते हैं? आपके इसी सपने को साकार करने के लिए Rojgar Wi…",
-      "hasDemo": true
-    },
-    {
       "id": "518",
       "title": "COBRA बैच ( CRPF भर्ती 2026 CONSTABLE & TRADESMAN )",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/d81fd02938d94bab6222-518/ddce405cbe7e560d825a7d90.jpeg",
@@ -4033,7 +4020,7 @@
       "id": "13",
       "title": "All Courses",
       "tint": "orange",
-      "courseCount": 48
+      "courseCount": 49
     },
     {
       "id": "58",
@@ -4069,7 +4056,7 @@
       "id": "40",
       "title": "RWA TUITION CLASSES",
       "tint": "blue",
-      "courseCount": 20
+      "courseCount": 19
     }
   ]
 }
