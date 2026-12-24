@@ -1,106 +1,6 @@
 {
   "new": [
     {
-      "id": "720",
-      "title": "CLASS 10th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/6c25a8a801b539f338ca-720/b22996be99698a93fb7c5bf7.jpeg",
-      "slug": "class-10th-cbse-free-classes-rwa-cbse-classes-741",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "🚀 CLASS 9th & 10th CBSE – Free Classes | \"RWA CBSE 9th & 10th\" 🌟 ✨ अब कक्षा 9वीं और 10वीं की पढ़ाई होगी बिल्कुल मुफ्त – मजबूत नींव के साथ करें बोर्ड परीक्षा की शानदार तैयारी! ✨ कक्षा 9वीं और 10वीं हर विद्यार्थी के शैक्षणिक जीवन की सबसे मह…",
-      "isFree": true
-    },
-    {
-      "id": "721",
-      "title": "CLASS 9th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/4726232f02f2be1b17d0-721/3d010e5c75a6b3320f872bb8.jpeg",
-      "slug": "class-9th-cbse-free-classes-rwa-cbse-classes-742",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 9th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "722",
-      "title": "CLASS 11th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/2c99b7b96dedddc3ea02-722/cb225731baf6369905d24775.jpeg",
-      "slug": "class-11th-cbse-free-classes-rwa-cbse-classes-743",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 11th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "723",
-      "title": "CLASS 12th CBSE – Free Classes | RWA CBSE Classes",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/bf760e1d41a65e368dd4-723/242c091f32df11cfeac21677.jpeg",
-      "slug": "class-12th-cbse-free-classes-rwa-cbse-classes-744",
-      "category": "RWA CBSE 9th & 10th",
-      "tags": [
-        "RWA CBSE 9th & 10th",
-        "CBSE Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "CLASS 12th CBSE – Free Classes | RWA CBSE Classes",
-      "isFree": true
-    },
-    {
-      "id": "735",
-      "title": "RWA Bihar Board Class 11th Free batch",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/efd24061f46543945590-735/124cbfb23bc8be860255619e.jpeg",
-      "slug": "rwa-bihar-board-class-11th-free-batch-756",
-      "category": "Bihar Board RWA",
-      "tags": [
-        "Bihar Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "RWA Bihar Board Class 11th Free batch",
-      "isFree": true
-    },
-    {
-      "id": "736",
-      "title": "RWA Bihar Board Class 12th Free batch",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/19bd2bc02e97ea09ac4e-digital_courses/718f152d535962dda485-736/6171e73a2be0692c2d613563.jpeg",
-      "slug": "rwa-bihar-board-class-12th-free-batch-757",
-      "category": "Bihar Board RWA",
-      "tags": [
-        "Bihar Board RWA"
-      ],
-      "tag": "FREE",
-      "access": "free",
-      "priceLabel": "Free",
-      "validityLabel": "VALID FOR 24 MONTHS",
-      "summary": "RWA Bihar Board Class 12th Free batch",
-      "isFree": true
-    },
-    {
       "id": "2076",
       "title": "UP Police Constable 2026 –  खाकी Again बैच 2.0",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/be36d318-c275-4304-b1ff-5024dacb62a4.jpg",
@@ -108,7 +8,8 @@
       "category": "Rojgar with Ankit",
       "tags": [
         "Rojgar with Ankit",
-        "all"
+        "all",
+        "All Courses"
       ],
       "tag": "₹799",
       "access": "paid",
@@ -135,7 +36,7 @@
     {
       "id": "2015",
       "title": "UPSI 2026-27 – थानेदार बैच 2.0",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-images/71f37bde-c2e7-4fe9-ae75-516361bdca9a.jpg",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/2aea27eb-bd21-4a45-887a-39045173da43.jpg",
       "slug": "upsi-2026-27-2-0",
       "category": "Rojgar with Ankit",
       "tags": [
@@ -216,8 +117,8 @@
     },
     {
       "id": "2065",
-      "title": "CDS I 2027 केसरी बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/ae8fea19-a8b9-44fc-879e-2de8b76795aa.jpg",
+      "title": "CDS I 2027 AFA, IMA, INA केसरी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/1d648c77-fbd9-4cba-8a75-348c6765a502.jpg",
       "slug": "cds-i-2027",
       "category": "Rojgar with Ankit Defence",
       "tags": [
@@ -233,7 +134,7 @@
     {
       "id": "2078",
       "title": "CDS I 2027 केसरी बैच (OTA)",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/58c4991b-4c62-4d37-a7f3-1f277652ccda.jpg",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/a680cea5-264c-474b-89f3-faeb94e7e485.jpg",
       "slug": "cds-i-2027-ota",
       "category": "Rojgar with Ankit Defence",
       "tags": [
@@ -245,23 +146,6 @@
       "priceLabel": "₹2000",
       "summary": "CDS I 2027 – \"केसरी बैच\" | भारतीय रक्षा सेवाओं में अधिकारी बनने के सपने को दें नई उड़ान! 🚀 क्या आपका सपना भारतीय थल सेना (Indian Army), भारतीय नौसेना (Indian Navy) या भारतीय वायुसेना (Indian Air Force) में अधिकारी बनकर देश की सेवा करना है?…",
       "hasDemo": true
-    },
-    {
-      "id": "2121",
-      "title": "CRPF Paramedical Staff – उपचार बैच 2027",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/61c27b77-fe81-421f-ba5b-99b5723bf618.jpg",
-      "slug": "crpf-paramedical-staff-2027",
-      "category": "Rojgar with Ankit Defence",
-      "tags": [
-        "Rojgar with Ankit Defence",
-        "all"
-      ],
-      "tag": "₹699",
-      "access": "paid",
-      "priceLabel": "₹699",
-      "validityLabel": "VALID FOR 12 MONTHS",
-      "summary": "🏥 CRPF Paramedical Staff – उपचार बैच 2027🌟 परिचय (Introduction)क्या आपका सपना केंद्रीय रिजर्व पुलिस बल (CRPF) में Paramedical Staff के पद पर सरकारी नौकरी प्राप्त करना और देश की सेवा करना है?Rojgar With Ankit (RWA) आपके लिए लेकर आया है विश…",
-      "hasDemo": false
     },
     {
       "id": "2004",
@@ -461,6 +345,60 @@
       "hasDemo": true
     },
     {
+      "id": "2112",
+      "title": "UP BOARD 2027  CLASS 10 - ज्ञानी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/fe13a210-e262-4c8c-aebf-3afa94aedd9d.jpg",
+      "slug": "up-board-class-10-english-medium-pcb",
+      "category": "all",
+      "tags": [
+        "all",
+        "All Courses",
+        "UP Board 10th RWA"
+      ],
+      "tag": "₹399",
+      "access": "paid",
+      "priceLabel": "₹399",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "hasDemo": false
+    },
+    {
+      "id": "2113",
+      "title": "UP BOARD 2027 CLASS 12 - HINDI MEDIUM : PCB : ज्ञानी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/7ffa567b-7267-48bc-888f-820b8c3175fe.jpg",
+      "slug": "up-board-class-10-hindi-medium-pcb",
+      "category": "all",
+      "tags": [
+        "all",
+        "All Courses",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹399",
+      "access": "paid",
+      "priceLabel": "₹399",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "hasDemo": false
+    },
+    {
+      "id": "2114",
+      "title": "UP BOARD 2027 CLASS 12 - HINDI MEDIUM : PCM : ज्ञानी बैच",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/d77fef66-c00b-45ac-8ae5-2a952d64fefb.jpg",
+      "slug": "up-board-class-12-hindi-medium-pcb",
+      "category": "all",
+      "tags": [
+        "all",
+        "All Courses",
+        "RWA TUITION CLASSES"
+      ],
+      "tag": "₹399",
+      "access": "paid",
+      "priceLabel": "₹399",
+      "validityLabel": "VALID FOR 6 MONTHS",
+      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "hasDemo": false
+    },
+    {
       "id": "1858",
       "title": "UGC NET JUNE-2027 (PAPER-I) – \"आचार्य बैच 3.0",
       "thumbnail": "https://media-legacy.rojgarwithankit.co.in/digital-courses/media/images/c658001c7f4a6a89e039c944/3be8f07a7d70a1ed5e6d7175.jpeg",
@@ -654,57 +592,20 @@
       "hasDemo": false
     },
     {
-      "id": "2112",
-      "title": "UP BOARD 2027  CLASS 10 - ज्ञानी बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/fe13a210-e262-4c8c-aebf-3afa94aedd9d.jpg",
-      "slug": "up-board-class-10-english-medium-pcb",
-      "category": "all",
+      "id": "2121",
+      "title": "CRPF Paramedical Staff – उपचार बैच 2027",
+      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/61c27b77-fe81-421f-ba5b-99b5723bf618.jpg",
+      "slug": "crpf-paramedical-staff-2027",
+      "category": "Rojgar with Ankit Defence",
       "tags": [
-        "all",
-        "All Courses",
-        "UP Board 10th RWA"
+        "Rojgar with Ankit Defence",
+        "all"
       ],
-      "tag": "₹399",
+      "tag": "₹699",
       "access": "paid",
-      "priceLabel": "₹399",
-      "validityLabel": "VALID FOR 6 MONTHS",
-      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
-      "hasDemo": false
-    },
-    {
-      "id": "2113",
-      "title": "UP BOARD 2027 CLASS 12 - HINDI MEDIUM : PCB : ज्ञानी बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/7ffa567b-7267-48bc-888f-820b8c3175fe.jpg",
-      "slug": "up-board-class-10-hindi-medium-pcb",
-      "category": "all",
-      "tags": [
-        "all",
-        "All Courses",
-        "RWA TUITION CLASSES"
-      ],
-      "tag": "₹399",
-      "access": "paid",
-      "priceLabel": "₹399",
-      "validityLabel": "VALID FOR 6 MONTHS",
-      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
-      "hasDemo": false
-    },
-    {
-      "id": "2114",
-      "title": "UP BOARD 2027 CLASS 12 - HINDI MEDIUM : PCM : ज्ञानी बैच",
-      "thumbnail": "https://media-legacy.rojgarwithankit.co.in/course-thumbnails/d77fef66-c00b-45ac-8ae5-2a952d64fefb.jpg",
-      "slug": "up-board-class-12-hindi-medium-pcb",
-      "category": "all",
-      "tags": [
-        "all",
-        "All Courses",
-        "RWA TUITION CLASSES"
-      ],
-      "tag": "₹399",
-      "access": "paid",
-      "priceLabel": "₹399",
-      "validityLabel": "VALID FOR 6 MONTHS",
-      "summary": "UP BOARD CLASS 12 - ENGLISH MEDIUM : PCM : ज्ञानी बैच",
+      "priceLabel": "₹699",
+      "validityLabel": "VALID FOR 12 MONTHS",
+      "summary": "🏥 CRPF Paramedical Staff – उपचार बैच 2027🌟 परिचय (Introduction)क्या आपका सपना केंद्रीय रिजर्व पुलिस बल (CRPF) में Paramedical Staff के पद पर सरकारी नौकरी प्राप्त करना और देश की सेवा करना है?Rojgar With Ankit (RWA) आपके लिए लेकर आया है विश…",
       "hasDemo": false
     },
     {
@@ -4061,7 +3962,7 @@
       "id": "13",
       "title": "All Courses",
       "tint": "orange",
-      "courseCount": 54
+      "courseCount": 55
     },
     {
       "id": "58",
